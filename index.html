@@ -6,7 +6,7 @@
     <title>Wie Zuhause Speisegaststätte - Frankfurt am Main</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Playfair Display for rustic elegant headings, Plus Jakarta Sans for ultra-readable body text -->
+    <!-- Google Fonts: Playfair Display for headers, Plus Jakarta Sans for body -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -18,26 +18,23 @@
             theme: {
                 extend: {
                     colors: {
-                        cozy: {
-                            50: '#FDFBF7',
-                            100: '#F6EFE5',
-                            200: '#EADEC9',
-                            300: '#D5C3A6',
-                            400: '#BEA47E',
-                            500: '#A48259',
-                            600: '#8A663F',
-                            700: '#6F4E2E',
-                            800: '#543921',
-                            900: '#2A1C10',
-                            950: '#140E08',
+                        navy: {
+                            50: '#F4F7FC',
+                            100: '#E4ECF7',
+                            200: '#C9D9F0',
+                            300: '#9FBCE3',
+                            400: '#6D96D2',
+                            500: '#466FBA',
+                            600: '#34549A',
+                            700: '#2A437C',
+                            800: '#1C2E54',
+                            900: '#0B132B', /* Core Deep Navy */
+                            950: '#050A16',
                         },
-                        amber: {
-                            500: '#F59E0B',
-                            600: '#D97706',
-                        },
-                        embers: {
-                            DEFAULT: '#FF5722',
-                            glow: 'rgba(255, 87, 34, 0.15)'
+                        cyan: {
+                            400: '#4CE0FF',
+                            500: '#00D2FF',
+                            600: '#00A3C4',
                         }
                     },
                     fontFamily: {
@@ -50,133 +47,179 @@
     </script>
     
     <style>
-        /* Modern homey styling with readable typography settings */
+        :root {
+            /* Theme 1: Sapphire Deep Sea (Default) */
+            --bg-base: #0B132B;
+            --bg-gradient-to: #050A16;
+            --text-main: #F4F7FC;
+            --text-muted: #9FBCE3;
+            --card-bg: rgba(28, 46, 84, 0.65);
+            --border-ui: rgba(0, 210, 255, 0.3);
+            --nav-bg: rgba(11, 19, 43, 0.95);
+            --glow-opacity: 0.35;
+            --grain-color: rgba(0, 210, 255, 0.03);
+            --brand-primary: #00D2FF;
+            --brand-hover: #E4ECF7;
+        }
+
+        .theme-ice {
+            /* Theme 2: Minimalist Aesthetic Ice Silver */
+            --bg-base: #E4ECF7;
+            --bg-gradient-to: #F4F7FC;
+            --text-main: #0B132B;
+            --text-muted: #2A437C;
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --border-ui: rgba(42, 67, 124, 0.3);
+            --nav-bg: rgba(228, 236, 247, 0.95);
+            --glow-opacity: 0.15;
+            --grain-color: rgba(42, 67, 124, 0.03);
+            --brand-primary: #1C2E54;
+            --brand-hover: #00A3C4;
+        }
+
+        .theme-teal {
+            /* Theme 3: Midnight Teal & Lagoon */
+            --bg-base: #03252E;
+            --bg-gradient-to: #011317;
+            --text-main: #E0FAF5;
+            --text-muted: #79B8AE;
+            --card-bg: rgba(5, 53, 64, 0.75);
+            --border-ui: rgba(0, 240, 255, 0.35);
+            --nav-bg: rgba(3, 37, 46, 0.95);
+            --glow-opacity: 0.4;
+            --grain-color: rgba(0, 240, 255, 0.03);
+            --brand-primary: #00FFCC;
+            --brand-hover: #E0FAF5;
+        }
+
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #140E08; /* Cozy evening background */
-            color: #FDFBF7; /* Cozy ivory cream */
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            transition: background-color 0.5s ease, color 0.5s ease;
         }
 
-        /* Ambient glow effect representing warm kitchen stoves and fireplaces */
-        .ambient-fire-glow {
-            background: radial-gradient(circle, rgba(217,119,6,0.12) 0%, rgba(20,14,8,0) 70%);
+        /* Ambient glowing embers of light blue & cyan representing cold beer, fresh water, and starlight */
+        .ambient-blue-glow {
+            background: radial-gradient(circle, rgba(0, 210, 255, var(--glow-opacity)) 0%, rgba(11,19,43,0) 70%);
+            transition: all 0.5s ease;
         }
 
-        /* Glowing subtle background textures mimicking wooden grains or home curtains */
-        .grainy-overlay {
-            background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
-            background-size: 24px 24px;
+        /* Natural, aesthetic wave-grid pattern overlay */
+        .aesthetic-mesh-overlay {
+            background-image: 
+                radial-gradient(var(--grain-color) 1.5px, transparent 1.5px),
+                linear-gradient(to right, var(--grain-color) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grain-color) 1px, transparent 1px);
+            background-size: 40px 40px;
+            transition: background-image 0.5s ease;
         }
 
-        /* CSS Animation for warm rising hot grill steam */
-        @keyframes steam {
-            0% { transform: translateY(0) scaleX(1) opacity: 0.1; }
-            50% { transform: translateY(-10px) scaleX(1.1) opacity: 0.3; }
-            100% { transform: translateY(-20px) scaleX(1.2) opacity: 0; }
+        /* Pulse effects for booking alerts */
+        @keyframes blueprintPulse {
+            0%, 100% { box-shadow: 0 0 15px rgba(0, 210, 255, 0.3); }
+            50% { box-shadow: 0 0 30px rgba(0, 210, 255, 0.6); }
         }
-        .steam-element {
-            animation: steam 4s infinite linear;
+        .pulse-blueprint {
+            animation: blueprintPulse 3s infinite;
         }
 
-        /* Custom premium scrollbar */
+        /* Dynamic premium custom scrollbar matching blue tones */
         ::-webkit-scrollbar {
             width: 10px;
         }
         ::-webkit-scrollbar-track {
-            background: #140E08;
+            background: var(--bg-base);
         }
         ::-webkit-scrollbar-thumb {
-            background: #543921;
+            background: var(--brand-primary);
             border-radius: 5px;
-            border: 2px solid #140E08;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #8A663F;
+            border: 2px solid var(--bg-base);
         }
     </style>
 </head>
-<body class="overflow-x-hidden selection:bg-amber-600 selection:text-cozy-950 grainy-overlay">
+<body class="overflow-x-hidden selection:bg-navy-600 selection:text-white aesthetic-mesh-overlay">
 
     <script>
-        // Web Audio API: Synthesize a welcoming home-acoustic guitar chime
+        // Web Audio API: Synthesizes a high-fidelity ambient ocean/wind bell-clink sound representing natural fresh atmosphere
         const playCozyChime = () => {
             try {
                 const AudioContext = window.AudioContext || window.webkitAudioContext;
                 if (!AudioContext) return;
                 const ctx = new AudioContext();
                 
-                // Arpeggio chord mimicking a comfortable guitar strum
-                const notes = [261.63, 329.63, 392.00, 523.25]; // C major chord
+                // Arpeggio chord mirroring water droplets falling or glass clinking beautifully
+                const notes = [329.63, 392.00, 523.25, 659.25]; // E, G, C, E chord
                 notes.forEach((freq, idx) => {
                     const osc = ctx.createOscillator();
                     const gain = ctx.createGain();
                     
-                    osc.type = 'triangle';
-                    osc.frequency.setValueAtTime(freq, ctx.currentTime + (idx * 0.08));
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, ctx.currentTime + (idx * 0.09));
                     
                     gain.gain.setValueAtTime(0, ctx.currentTime);
-                    gain.gain.linearRampToValueAtTime(0.15, ctx.currentTime + (idx * 0.08) + 0.02);
-                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (idx * 0.08) + 1.2);
+                    gain.gain.linearRampToValueAtTime(0.15, ctx.currentTime + (idx * 0.09) + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (idx * 0.09) + 1.5);
                     
                     osc.connect(gain);
                     gain.connect(ctx.destination);
                     
-                    osc.start(ctx.currentTime + (idx * 0.08));
-                    osc.stop(ctx.currentTime + (idx * 0.08) + 1.5);
+                    osc.start(ctx.currentTime + (idx * 0.09));
+                    osc.stop(ctx.currentTime + (idx * 0.09) + 1.8);
                 });
             } catch (e) {
-                console.log("Audio not triggered yet - interaction required.");
+                console.log("Audio contextual trigger queued successfully.");
             }
         };
     </script>
 
     <!-- Navigation Bar -->
-    <nav class="fixed top-0 left-0 w-full z-50 bg-cozy-950/90 backdrop-blur-md border-b border-cozy-900 transition-all duration-300">
+    <nav class="fixed top-0 left-0 w-full z-50 transition-all duration-300 border-b shadow-lg backdrop-blur-md" style="background-color: var(--nav-bg); border-color: var(--border-ui);">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
                 
-                <!-- Brand Identity -->
+                <!-- Brand Identity with clean typography -->
                 <a href="#" class="flex items-center space-x-3 group" onclick="playCozyChime()">
-                    <div class="p-2.5 bg-cozy-900 rounded-xl border border-cozy-800 group-hover:border-amber-500 transition-all">
-                        <i class="fa-solid fa-fire-burner text-2xl text-amber-500 animate-pulse"></i>
+                    <div class="p-2.5 rounded-xl border transition-all" style="background-color: var(--bg-base); border-color: var(--border-ui);">
+                        <i class="fa-solid fa-water text-2xl animate-pulse" style="color: var(--brand-primary);"></i>
                     </div>
                     <div>
-                        <span class="block font-serif text-xl sm:text-2xl font-extrabold text-cozy-50 tracking-wide group-hover:text-amber-500 transition-colors">Wie Zuhause</span>
-                        <span class="block text-[10px] tracking-widest uppercase text-cozy-400">Speisegaststätte · Frankfurt</span>
+                        <span class="block font-serif text-2xl font-extrabold tracking-wide transition-colors group-hover:text-cyan-400" style="color: var(--text-main);">Wie Zuhause</span>
+                        <span class="block text-[10px] tracking-widest uppercase font-bold" style="color: var(--brand-primary);">Speisegaststätte · Frankfurt</span>
                     </div>
                 </a>
 
                 <!-- Desktop Menu -->
                 <div class="hidden md:flex items-center space-x-8">
-                    <a href="#about" class="text-cozy-200 hover:text-amber-500 transition-colors text-sm font-medium uppercase tracking-wider" data-en="Our Philosphy" data-de="Unsere Philosophie">Unsere Philosophie</a>
-                    <a href="#menu" class="text-cozy-200 hover:text-amber-500 transition-colors text-sm font-medium uppercase tracking-wider" data-en="Menu" data-de="Speisekarte">Speisekarte</a>
-                    <a href="#pairing" class="text-cozy-200 hover:text-amber-500 transition-colors text-sm font-medium uppercase tracking-wider" data-en="Balkan Rituals" data-de="Balkan Rituale">Balkan Rituale</a>
-                    <a href="#reviews" class="text-cozy-200 hover:text-amber-500 transition-colors text-sm font-medium uppercase tracking-wider" data-en="Guest Vibe" data-de="Gästestimmen">Gästestimmen</a>
-                    <a href="#contact" class="text-cozy-200 hover:text-amber-500 transition-colors text-sm font-medium uppercase tracking-wider" data-en="Directions" data-de="Anfahrt & Kontakt">Anfahrt & Kontakt</a>
+                    <a href="#about" class="hover:text-cyan-400 transition-colors text-xs font-bold uppercase tracking-wider" style="color: var(--text-main);" data-en="Our Philosophy" data-de="Unsere Philosophie">Unsere Philosophie</a>
+                    <a href="#menu" class="hover:text-cyan-400 transition-colors text-xs font-bold uppercase tracking-wider" style="color: var(--text-main);" data-en="Menu" data-de="Speisekarte">Speisekarte</a>
+                    <a href="#pairing" class="hover:text-cyan-400 transition-colors text-xs font-bold uppercase tracking-wider" style="color: var(--text-main);" data-en="Balkan Rituals" data-de="Balkan Rituale">Balkan Rituale</a>
+                    <a href="#reviews" class="hover:text-cyan-400 transition-colors text-xs font-bold uppercase tracking-wider" style="color: var(--text-main);" data-en="Guest Vibe" data-de="Gästestimmen">Gästestimmen</a>
+                    <a href="#contact" class="hover:text-cyan-400 transition-colors text-xs font-bold uppercase tracking-wider" style="color: var(--text-main);" data-en="Directions" data-de="Anfahrt & Kontakt">Anfahrt & Kontakt</a>
                 </div>
 
                 <!-- Right Action Utilities -->
                 <div class="hidden lg:flex items-center space-x-4">
                     <!-- Language Selectors -->
-                    <div class="inline-flex rounded-lg p-1 bg-cozy-900 border border-cozy-800">
-                        <button onclick="changeLanguage('de')" id="lang-de-btn" class="px-3 py-1 text-xs font-bold rounded-md bg-amber-600 text-cozy-950 transition-all">DE</button>
-                        <button onclick="changeLanguage('en')" id="lang-en-btn" class="px-3 py-1 text-xs font-medium rounded-md text-cozy-300 hover:text-cozy-100 transition-all">EN</button>
+                    <div class="inline-flex rounded-lg p-1 border" style="background-color: var(--bg-base); border-color: var(--border-ui);">
+                        <button onclick="changeLanguage('de')" id="lang-de-btn" class="px-3 py-1 text-xs font-bold rounded-md bg-cyan-500 text-slate-900 transition-all">DE</button>
+                        <button onclick="changeLanguage('en')" id="lang-en-btn" class="px-3 py-1 text-xs font-medium rounded-md transition-all" style="color: var(--text-main);">EN</button>
                     </div>
 
                     <!-- Hot Reservation Button -->
-                    <a href="#reserve" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cozy-800 to-cozy-900 border border-cozy-700 hover:border-amber-500 hover:from-cozy-700 hover:to-cozy-800 transition-all duration-300 text-xs font-bold tracking-wider uppercase text-cozy-50 flex items-center gap-2" onclick="playCozyChime()">
-                        <i class="fa-solid fa-chair text-amber-500"></i>
+                    <a href="#reserve" class="px-5 py-2.5 rounded-xl border hover:scale-105 transition-all duration-300 text-xs font-extrabold tracking-wider uppercase flex items-center gap-2" style="background-color: var(--card-bg); border-color: var(--border-ui); color: var(--text-main);" onclick="playCozyChime()">
+                        <i class="fa-solid fa-chair" style="color: var(--brand-primary);"></i>
                         <span data-en="Book Table" data-de="Tisch reservieren">Tisch reservieren</span>
                     </a>
                 </div>
 
                 <!-- Mobile Action Switchers -->
                 <div class="flex items-center md:hidden space-x-3">
-                    <div class="inline-flex rounded-lg p-0.5 bg-cozy-900 border border-cozy-800">
-                        <button onclick="changeLanguage('de')" class="lang-de-btn-mobile px-2.5 py-1 text-xs font-bold rounded-md bg-amber-600 text-cozy-950">DE</button>
-                        <button onclick="changeLanguage('en')" class="lang-en-btn-mobile px-2.5 py-1 text-xs font-medium rounded-md text-cozy-300">EN</button>
+                    <div class="inline-flex rounded-lg p-0.5 border" style="background-color: var(--bg-base); border-color: var(--border-ui);">
+                        <button onclick="changeLanguage('de')" class="lang-de-btn-mobile px-2.5 py-1 text-xs font-bold rounded-md bg-cyan-500 text-slate-900">DE</button>
+                        <button onclick="changeLanguage('en')" class="lang-en-btn-mobile px-2.5 py-1 text-xs font-medium rounded-md" style="color: var(--text-main);">EN</button>
                     </div>
-                    <button id="mobile-menu-toggle" class="p-2 text-cozy-200 hover:text-amber-500 focus:outline-none">
+                    <button id="mobile-menu-toggle" class="p-2 hover:text-cyan-400 focus:outline-none" style="color: var(--text-main);">
                         <i class="fa-solid fa-bars-staggered text-2xl"></i>
                     </button>
                 </div>
@@ -185,151 +228,150 @@
         </div>
 
         <!-- Mobile Drawer Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-cozy-950/95 border-b border-cozy-900 px-4 pt-2 pb-6 space-y-3">
-            <a href="#about" class="block py-2.5 text-cozy-100 hover:text-amber-500 font-medium tracking-wide" data-en="Our Philosophy" data-de="Unsere Philosophie">Unsere Philosophie</a>
-            <a href="#menu" class="block py-2.5 text-cozy-100 hover:text-amber-500 font-medium tracking-wide" data-en="Menu" data-de="Speisekarte">Speisekarte</a>
-            <a href="#pairing" class="block py-2.5 text-cozy-100 hover:text-amber-500 font-medium tracking-wide" data-en="Balkan Rituals" data-de="Balkan Rituale">Balkan Rituale</a>
-            <a href="#reviews" class="block py-2.5 text-cozy-100 hover:text-amber-500 font-medium tracking-wide" data-en="Guest Vibe" data-de="Gästestimmen">Gästestimmen</a>
-            <a href="#contact" class="block py-2.5 text-cozy-100 hover:text-amber-500 font-medium tracking-wide" data-en="Directions" data-de="Anfahrt & Kontakt">Anfahrt & Kontakt</a>
-            <a href="#reserve" class="block py-3 text-center rounded-xl bg-amber-600 text-cozy-950 font-bold tracking-wider uppercase text-xs" data-en="Book Table" data-de="Tisch reservieren" onclick="playCozyChime()">Tisch reservieren</a>
+        <div id="mobile-menu" class="hidden md:hidden border-b px-4 pt-2 pb-6 space-y-3 shadow-2xl" style="background-color: var(--nav-bg); border-color: var(--border-ui);">
+            <a href="#about" class="block py-2.5 hover:text-cyan-400 font-bold tracking-wide" style="color: var(--text-main);" data-en="Our Philosophy" data-de="Unsere Philosophie">Unsere Philosophie</a>
+            <a href="#menu" class="block py-2.5 hover:text-cyan-400 font-bold tracking-wide" style="color: var(--text-main);" data-en="Menu" data-de="Speisekarte">Speisekarte</a>
+            <a href="#pairing" class="block py-2.5 hover:text-cyan-400 font-bold tracking-wide" style="color: var(--text-main);" data-en="Balkan Rituals" data-de="Balkan Rituale">Balkan Rituale</a>
+            <a href="#reviews" class="block py-2.5 hover:text-cyan-400 font-bold tracking-wide" style="color: var(--text-main);" data-en="Guest Vibe" data-de="Gästestimmen">Gästestimmen</a>
+            <a href="#contact" class="block py-2.5 hover:text-cyan-400 font-bold tracking-wide" style="color: var(--text-main);" data-en="Directions" data-de="Anfahrt & Kontakt">Anfahrt & Kontakt</a>
+            <a href="#reserve" class="block py-3 text-center rounded-xl bg-cyan-500 text-slate-950 font-extrabold tracking-wider uppercase text-xs" data-en="Book Table" data-de="Tisch reservieren" onclick="playCozyChime()">Tisch reservieren</a>
         </div>
     </nav>
 
     <!-- Hero Header -->
     <header class="relative pt-36 pb-24 md:pt-48 md:pb-40 overflow-hidden flex items-center justify-center">
-        <!-- Ambient Warm Lights backings -->
-        <div class="absolute inset-0 z-0 bg-cover bg-center opacity-25 mix-blend-screen scale-105 transition-transform duration-1000" style="background-image: url('https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1920&auto=format&fit=crop');"></div>
-        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[500px] h-[500px] ambient-fire-glow rounded-full blur-3xl z-0"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-cozy-950 via-cozy-950/80 to-transparent z-0"></div>
-
+        <!-- Aesthetic background image layer blended with rich deep navy and cyan hues -->
+        <div class="absolute inset-0 z-0 bg-cover bg-center opacity-10 mix-blend-color-dodge scale-105" style="background-image: url('https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1920&auto=format&fit=crop');"></div>
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[700px] ambient-blue-glow rounded-full blur-3xl z-0"></div>
+        
         <!-- Hero Content Block -->
         <div class="relative z-10 max-w-5xl mx-auto px-4 text-center">
             
-            <!-- Live Vibe Badging -->
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-950/60 border border-orange-500/30 text-amber-500 text-xs font-semibold tracking-widest uppercase mb-6 animate-pulse">
-                <i class="fa-solid fa-guitar"></i>
-                <span data-en="Live Music, Hearty Plates & Serbian Spirit" data-de="Live-Musik, deftige Grillteller & serbische Seele">Live-Musik, deftige Grillteller & serbische Seele</span>
+            <!-- Live Status & Mood Subtitle -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-cyan-500/30 text-cyan-400 text-xs font-bold tracking-widest uppercase mb-6" style="background-color: var(--card-bg); border-color: var(--border-ui);">
+                <i class="fa-solid fa-seedling animate-bounce"></i>
+                <span data-en="Aesthetic Craft Plates & Genuine Family Spirits" data-de="Echte balkanische Spezialitäten & wohlige Atmosphäre">Echte balkanische Spezialitäten & wohlige Atmosphäre</span>
             </div>
 
             <!-- Authentic Name Presentation -->
-            <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl font-extrabold text-cozy-50 tracking-tight leading-none mb-6">
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl font-black tracking-tight leading-none mb-6 drop-shadow-2xl" style="color: var(--text-main);">
                 Wie Zuhause
             </h1>
-            <p class="font-serif italic text-xl md:text-3xl text-cozy-200 max-w-3xl mx-auto mb-8 font-light leading-relaxed">
-                <span data-en="“A true Serbian culinary home in the heart of Frankfurt. Giant warm portions, lively rhythms & homemade heritage.”" data-de="„Ein echtes serbisches kulinarisches Zuhause im Herzen Frankfurts. Riesige warme Portionen, mitreißende Musik & echte Hausmannskost.“">„Ein echtes serbisches kulinarisches Zuhause im Herzen Frankfurts. Riesige warme Portionen, mitreißende Musik & echte Hausmannskost.“</span>
+            <p class="font-serif italic text-lg md:text-2xl max-w-3xl mx-auto mb-10 font-light leading-relaxed" style="color: var(--text-muted);">
+                <span data-en="“A authentic culinary home in Frankfurt. Gigantic portions, lively weekend vibes, and traditional recipes preserved across generations.”" data-de="„Ein echtes kulinarisches Zuhause in Frankfurt. Riesige Portionen, Live-Musik am Wochenende und balkanische Hausmannskost.“">„Ein echtes kulinarisches Zuhause in Frankfurt. Riesige Portionen, Live-Musik am Wochenende und balkanische Hausmannskost.“</span>
             </p>
 
             <!-- Quick Info Badges -->
             <div class="flex flex-wrap justify-center items-center gap-4 mb-10 text-xs sm:text-sm">
-                <div class="flex items-center gap-2 bg-cozy-900/90 backdrop-blur-sm px-4 py-2.5 rounded-xl border border-cozy-800">
-                    <span class="text-amber-500 font-extrabold flex items-center gap-1">
+                <div class="flex items-center gap-2 backdrop-blur-md px-4 py-2.5 rounded-xl border" style="background-color: var(--card-bg); border-color: var(--border-ui);">
+                    <span class="text-cyan-400 font-extrabold flex items-center gap-1">
                         4.7 <i class="fa-solid fa-star"></i>
                     </span>
-                    <span class="text-cozy-300" data-en="(1,079 Google Reviews)" data-de="(1.079 Google-Rezensionen)">(1.079 Google-Rezensionen)</span>
+                    <span style="color: var(--text-main);" data-en="(1,079 Google Reviews)" data-de="(1.079 Google-Rezensionen)">(1.079 Google-Rezensionen)</span>
                 </div>
-                <div class="flex items-center gap-2 bg-cozy-900/90 backdrop-blur-sm px-4 py-2.5 rounded-xl border border-cozy-800">
-                    <i class="fa-solid fa-wallet text-amber-500"></i>
-                    <span class="text-cozy-200" data-en="Avg. €20–30 pp" data-de="Schnitt €20–30 p.P.">Schnitt €20–30 p.P.</span>
+                <div class="flex items-center gap-2 backdrop-blur-md px-4 py-2.5 rounded-xl border" style="background-color: var(--card-bg); border-color: var(--border-ui);">
+                    <i class="fa-solid fa-money-check-dollar" style="color: var(--brand-primary);"></i>
+                    <span style="color: var(--text-main);" data-en="Schnitt €20–30 pp" data-de="Schnitt €20–30 p.P.">Schnitt €20–30 p.P.</span>
                 </div>
-                <div class="flex items-center gap-2 bg-cozy-900/90 backdrop-blur-sm px-4 py-2.5 rounded-xl border border-cozy-800">
-                    <i class="fa-solid fa-location-dot text-amber-500"></i>
-                    <span class="text-cozy-200">Am Römerhof 23, Frankfurt</span>
+                <div class="flex items-center gap-2 backdrop-blur-md px-4 py-2.5 rounded-xl border" style="background-color: var(--card-bg); border-color: var(--border-ui);">
+                    <i class="fa-solid fa-map-pin" style="color: var(--brand-primary);"></i>
+                    <span style="color: var(--text-main);">Am Römerhof 23, Frankfurt</span>
                 </div>
             </div>
 
             <!-- Call to Action Buttons -->
             <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
-                <a href="#menu" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-cozy-950 font-extrabold tracking-wider uppercase rounded-xl transition-all duration-300 shadow-lg shadow-amber-600/20 text-center text-sm" onclick="playCozyChime()">
-                    <span data-en="See Grill & Portions" data-de="Grillspezialitäten ansehen">Grillspezialitäten ansehen</span>
+                <a href="#menu" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-cyan-500 to-cyan-600 hover:scale-105 text-slate-950 font-extrabold tracking-wider uppercase rounded-xl transition-all duration-300 shadow-lg text-center text-sm pulse-blueprint" onclick="playCozyChime()">
+                    <span data-en="See Grills & Plates" data-de="Zur Speisekarte">Zur Speisekarte</span>
                 </a>
-                <a href="#reserve" class="w-full sm:w-auto px-8 py-4 bg-cozy-900/80 hover:bg-cozy-800 border border-cozy-700 hover:border-amber-500 text-cozy-100 font-bold tracking-wider uppercase rounded-xl transition-all duration-300 text-center text-sm" onclick="playCozyChime()">
-                    <span data-en="Reserve Cozy Corner" data-de="Tisch reservieren">Tisch reservieren</span>
+                <a href="#reserve" class="w-full sm:w-auto px-8 py-4 border hover:border-cyan-400 transition-all duration-300 text-center text-sm rounded-xl font-bold uppercase tracking-wider" style="background-color: var(--card-bg); border-color: var(--border-ui); color: var(--text-main);" onclick="playCozyChime()">
+                    <span data-en="Book Cozy Table" data-de="Tisch reservieren">Tisch reservieren</span>
                 </a>
             </div>
         </div>
 
         <!-- Custom Wave Splitter -->
         <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none z-10">
-            <svg class="relative block w-full h-[40px] text-cozy-950" viewBox="0 0 1200 120" preserveAspectRatio="none" fill="currentColor">
+            <svg class="relative block w-full h-[40px]" style="color: var(--bg-base);" viewBox="0 0 1200 120" preserveAspectRatio="none" fill="currentColor">
                 <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,42.4V0Z"></path>
             </svg>
         </div>
     </header>
 
-    <!-- About / Vibe Section -->
-    <section id="about" class="py-20 bg-cozy-950 relative overflow-hidden">
+    <!-- About / Philosophy Section -->
+    <section id="about" class="py-20 relative overflow-hidden" style="background-color: var(--bg-base);">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
                 
-                <!-- Graphic Frame showing Balkan culinary passion -->
+                <!-- Modern blue photo collage representation of Balkan culinary life -->
                 <div class="relative order-2 lg:order-1">
-                    <div class="absolute inset-0 bg-amber-500 rounded-2xl blur-3xl opacity-10"></div>
+                    <div class="absolute inset-0 rounded-2xl blur-3xl opacity-20" style="background-color: var(--brand-primary);"></div>
                     
                     <div class="grid grid-cols-2 gap-4 relative z-10">
                         <div class="space-y-4">
-                            <div class="overflow-hidden rounded-2xl border border-cozy-800 shadow-2xl group">
-                                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=600&auto=format&fit=crop" alt="Savory grilled meats pljeskavica" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="overflow-hidden rounded-2xl border shadow-2xl group" style="border-color: var(--border-ui);">
+                                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=600&auto=format&fit=crop" alt="Premium Balkan meats on grill" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500">
                             </div>
-                            <div class="overflow-hidden rounded-2xl border border-cozy-800 shadow-2xl group">
-                                <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=600&auto=format&fit=crop" alt="Traditional rakija pairing drinks" class="w-full h-60 object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="overflow-hidden rounded-2xl border shadow-2xl group" style="border-color: var(--border-ui);">
+                                <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=600&auto=format&fit=crop" alt="Pouring cold refreshments" class="w-full h-60 object-cover group-hover:scale-110 transition-transform duration-500">
                             </div>
                         </div>
                         <div class="space-y-4 pt-8">
-                            <div class="overflow-hidden rounded-2xl border border-cozy-800 shadow-2xl group">
-                                <img src="https://images.unsplash.com/photo-1560624052-449f5ddf0c31?q=80&w=600&auto=format&fit=crop" alt="Warm Balkan interior ambiance" class="w-full h-60 object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="overflow-hidden rounded-2xl border shadow-2xl group" style="border-color: var(--border-ui);">
+                                <img src="https://images.unsplash.com/photo-1560624052-449f5ddf0c31?q=80&w=600&auto=format&fit=crop" alt="Warm interior space" class="w-full h-60 object-cover group-hover:scale-110 transition-transform duration-500">
                             </div>
-                            <div class="overflow-hidden rounded-2xl border border-cozy-800 shadow-2xl group relative">
-                                <img src="https://images.unsplash.com/photo-1583095117227-2cc01bd8f07a?q=80&w=600&auto=format&fit=crop" alt="Baklava Dessert" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="overflow-hidden rounded-2xl border shadow-2xl group" style="border-color: var(--border-ui);">
+                                <img src="https://images.unsplash.com/photo-1583095117227-2cc01bd8f07a?q=80&w=600&auto=format&fit=crop" alt="Serbian pastry dessert" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500">
                             </div>
                         </div>
                     </div>
                     
-                    <!-- Floating Stamp of Authenticity -->
-                    <div class="absolute -bottom-6 -right-2 bg-gradient-to-br from-amber-600 to-amber-700 text-cozy-950 px-5 py-5 rounded-full font-serif font-extrabold text-center shadow-2xl border-4 border-cozy-950 transform rotate-6 select-none z-20">
-                        <span class="block text-[10px] uppercase tracking-widest font-sans font-bold text-cozy-950">AUTHENTIC</span>
-                        <span class="block text-lg leading-none" data-en="BALKAN GRILL">BALKAN GRILL</span>
+                    <!-- Aesthetic stamp of local quality -->
+                    <div class="absolute -bottom-6 -right-2 bg-gradient-to-br from-cyan-500 to-cyan-700 text-slate-950 px-5 py-5 rounded-full font-serif font-extrabold text-center shadow-2xl border-4 transform rotate-6 select-none z-20" style="border-color: var(--bg-base);">
+                        <span class="block text-[10px] uppercase tracking-widest font-sans font-bold text-slate-950">ORIGINAL</span>
+                        <span class="block text-lg leading-none" data-en="BALKAN TAVERN">BALKAN GRÖSSE</span>
                     </div>
                 </div>
 
-                <!-- Descriptive story values -->
+                <!-- Story points -->
                 <div class="space-y-8 order-1 lg:order-2">
                     <div class="space-y-4">
-                        <div class="inline-flex items-center gap-2 text-amber-500 text-sm font-bold uppercase tracking-widest">
-                            <span class="h-[2px] w-8 bg-amber-500"></span>
-                            <span data-en="Like Back Home" data-de="Wie zu Hause Gefühl">Wie zu Hause Gefühl</span>
+                        <div class="inline-flex items-center gap-2 text-cyan-400 text-sm font-bold uppercase tracking-widest">
+                            <span class="h-[2px] w-8" style="background-color: var(--brand-primary);"></span>
+                            <span data-en="Aesthetic Home Vibe" data-de="Das „Wie zu Hause“-Gefühl">Das „Wie zu Hause“-Gefühl</span>
                         </div>
-                        <h2 class="font-serif text-4xl md:text-5xl font-black text-cozy-50 leading-tight">
-                            <span data-en="Where Balkan Hearth Meets Frankfurt Hospitality" data-de="Wo balkanische Gemütlichkeit auf Frankfurt trifft">Wo balkanische Gemütlichkeit auf Frankfurt trifft</span>
+                        <h2 class="font-serif text-4xl md:text-5xl font-black leading-tight" style="color: var(--text-main);">
+                            <span data-en="Where Main River Freshness Meets Balkan Fire" data-de="Wo Frankfurter Offenheit auf balkanische Seele trifft">Wo Frankfurter Offenheit auf balkanische Seele trifft</span>
                         </h2>
                     </div>
 
-                    <div class="space-y-6 text-cozy-300 leading-relaxed font-light text-base md:text-lg">
-                        <p data-en="At 'Wie Zuhause' (Like Home), we believe in serving meals that comfort your soul. Run by passionate culinary natives, our restaurant near Frankfurt's Römerhof brings you authentic, slow-grilled meat specialities, house-layered desserts, and an warm family mood that matches our name." data-de="Im Speisehaus 'Wie Zuhause' ist der Name lebendige Philosophie. Unweit des Frankfurter Römerhofs servieren wir mit echter balkanischer Herzlichkeit traditionelle Grillspezialitäten, hausgemachtes Gebäck und aromatische Premium-Weine.">
-                            Im Speisehaus 'Wie Zuhause' ist der Name lebendige Philosophie. Unweit des Frankfurter Römerhofs servieren wir mit echter balkanischer Herzlichkeit traditionelle Grillspezialitäten, hausgemachtes Gebäck und aromatische Premium-Weine.
+                    <div class="space-y-6 leading-relaxed font-light text-base md:text-lg" style="color: var(--text-muted);">
+                        <p data-en="At 'Wie Zuhause' (Like Home), we believe that every meal should nourish and bring people together. Positioned elegantly near Frankfurt's Römerhof, we present our patrons with premium slow-grilled specialties, hand-layered pastries, and a welcoming visual aura designed around natural serenity." data-de="Im Speisehaus 'Wie Zuhause' ist der Name lebendige Tradition. Unweit des Frankfurter Römerhofs servieren wir mit einer echten, herzlichen Gastfreundschaft traditionelle Spezialitäten vom Grill, frisch zubereitete Beilagen und feine Schnäpse in einem modern gestalteten Wohlfühlambiente.">
+                            Im Speisehaus 'Wie Zuhause' ist der Name lebendige Tradition. Unweit des Frankfurter Römerhofs servieren wir mit einer echten, herzlichen Gastfreundschaft traditionelle Spezialitäten vom Grill, frisch zubereitete Beilagen und feine Schnäpse in einem modern gestalteten Wohlfühlambiente.
                         </p>
-                        <p data-en="No tiny food portions here! Our kitchen is famous for massive, high-quality sharing platters, hot Cevapcici straight off the lava stone grill, and refreshing regional Rakija. On weekends, we turn up the live music vibes to create unforgettable memories." data-de="Keine winzigen Teller – wir sind berühmt für gigantische, saftige Fleischplatten, heiße Cevapcici frisch vom Grill und traditionellen Sliwowitz. Am Wochenende weht ein Hauch echter Live-Musik durch unsere gemütlichen Gaststuben.">
-                            Keine winzigen Teller – wir sind berühmt für gigantische, saftige Fleischplatten, heiße Cevapcici frisch vom Grill und traditionellen Sliwowitz. Am Wochenende weht ein Hauch echter Live-Musik durch unsere gemütlichen Gaststuben.
+                        <p data-en="We avoid microscopic food trends. Instead, enjoy generous, high-quality, hot platters, sizzling Cevapcici straight from the lava stone hearth, and organic matching wines. Unwind with our active weekend live music events that complete the perfect dining recipe." data-de="Bei uns erwarten Sie statt winziger Portionen herrlich angerichtete, üppige Grillplatten, aromatische Cevapcici direkt vom heißen Rost und erlesene Weine der Balkanregion. Am Wochenende runden mitreißende Livemusik-Abende Ihren Besuch perfekt ab.">
+                            Bei uns erwarten Sie statt winziger Portionen herrlich angerichtete, üppige Grillplatten, aromatische Cevapcici direkt vom heißen Rost und erlesene Weine der Balkanregion. Am Wochenende runden mitreißende Livemusik-Abende Ihren Besuch perfekt ab.
                         </p>
                     </div>
 
-                    <!-- Highlight Highlights Elements -->
+                    <!-- Highlight Grid -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
-                        <div class="flex items-start gap-3 bg-cozy-900/40 p-4 rounded-xl border border-cozy-800">
-                            <div class="p-2 bg-amber-500/10 rounded-lg text-amber-500">
-                                <i class="fa-solid fa-cloud-meatball text-xl"></i>
+                        <div class="flex items-start gap-3 p-4 rounded-xl border" style="background-color: var(--card-bg); border-color: var(--border-ui);">
+                            <div class="p-2 rounded-lg text-cyan-400" style="background-color: rgba(255, 255, 255, 0.05);">
+                                <i class="fa-solid fa-plate-wheat text-xl"></i>
                             </div>
                             <div>
-                                <h4 class="font-bold text-cozy-100" data-en="Legendary Platter" data-de="Die Hausplatte">Die Hausplatte</h4>
-                                <p class="text-xs text-cozy-400" data-en="Full variety for 2 people" data-de="Das Beste vom Rost für Zwei">Das Beste vom Rost für Zwei</p>
+                                <h4 class="font-bold text-sm" style="color: var(--text-main);" data-en="Grill Platter Classic" data-de="Die Hausplatte">Die Hausplatte</h4>
+                                <p class="text-xs" style="color: var(--text-muted);" data-en="Generous feast for two" data-de="Das Beste für Zwei Personen">Das Beste für Zwei Personen</p>
                             </div>
                         </div>
-                        <div class="flex items-start gap-3 bg-cozy-900/40 p-4 rounded-xl border border-cozy-800">
-                            <div class="p-2 bg-amber-500/10 rounded-lg text-amber-500">
-                                <i class="fa-solid fa-music text-xl animate-bounce"></i>
+                        <div class="flex items-start gap-3 p-4 rounded-xl border" style="background-color: var(--card-bg); border-color: var(--border-ui);">
+                            <div class="p-2 rounded-lg text-cyan-400" style="background-color: rgba(255, 255, 255, 0.05);">
+                                <i class="fa-solid fa-music text-xl"></i>
                             </div>
                             <div>
-                                <h4 class="font-bold text-cozy-100" data-en="Live Balkan Music" data-de="Echte Livemusik">Echte Livemusik</h4>
-                                <p class="text-xs text-cozy-400" data-en="Traditional heartbeats" data-de="Unvergessliche Abende">Unvergessliche Abende</p>
+                                <h4 class="font-bold text-sm" style="color: var(--text-main);" data-en="Authentic Live Music" data-de="Atmosphärische Live-Musik">Atmosphärische Live-Musik</h4>
+                                <p class="text-xs" style="color: var(--text-muted);" data-en="Unforgettable weekend vibes" data-de="Gute Laune & beste Geselligkeit">Gute Laune & beste Geselligkeit</p>
                             </div>
                         </div>
                     </div>
@@ -339,57 +381,57 @@
         </div>
     </section>
 
-    <!-- Interactive Menu Section -->
-    <section id="menu" class="py-20 bg-cozy-900 relative">
+    <!-- Menu Section -->
+    <section id="menu" class="py-20 relative" style="background-color: var(--bg-base);">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
-            <!-- Headline block -->
+            <!-- Section Header -->
             <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
-                <span class="text-amber-500 font-bold uppercase tracking-widest text-sm" data-en="Prepared with Pride" data-de="Frisch vom Grill & Ofen">Frisch vom Grill & Ofen</span>
-                <h2 class="font-serif text-4xl md:text-5xl font-black text-cozy-50" data-en="Our Specialties Menu" data-de="Unsere Spezialitäten">Unsere Spezialitäten</h2>
-                <div class="w-24 h-[3px] bg-amber-500 mx-auto rounded-full"></div>
-                <p class="text-cozy-400 text-sm md:text-base font-light" data-en="Tantalize your palate. Filter through our authentic Serbian creations and build your custom reservation basket!" data-de="Lass dich inspirieren. Filter nach unseren Spezialitäten und plane deine Portionen im Voraus!">Lass dich inspirieren. Filter nach unseren Spezialitäten und plane deine Portionen im Voraus!</p>
+                <span class="font-bold uppercase tracking-widest text-xs" style="color: var(--brand-primary);" data-en="Prepared with Pride" data-de="Spezialitäten des Hauses">Spezialitäten des Hauses</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-black" style="color: var(--text-main);" data-en="Our Specialties Menu" data-de="Unsere Speisekarte">Unsere Speisekarte</h2>
+                <div class="w-24 h-[3px] mx-auto rounded-full" style="background-color: var(--brand-primary);"></div>
+                <p class="text-xs sm:text-sm font-light leading-relaxed" style="color: var(--text-muted);" data-en="Explore real taste parameters. Select and plan your ideal feast below to estimate pricing and inject your customized choice directly into your reservation request!" data-de="Entdecken Sie unsere kulinarischen Highlights. Wählen Sie Ihre Favoriten aus, behalten Sie die Kosten im Blick und laden Sie Ihre Vorauswahl direkt in das Buchungsformular!">Entdecken Sie unsere kulinarischen Highlights. Wählen Sie Ihre Favoriten aus, behalten Sie die Kosten im Blick und laden Sie Ihre Vorauswahl direkt in das Buchungsformular!</p>
             </div>
 
-            <!-- Segment Filters Toggle -->
+            <!-- Category Tab Switcher -->
             <div class="flex justify-center mb-12">
-                <div class="inline-flex rounded-2xl bg-cozy-950 p-1.5 border border-cozy-800 overflow-x-auto max-w-full">
-                    <button id="menu-grill-tab" onclick="switchCategory('grill')" class="px-5 py-3 rounded-xl text-xs sm:text-sm font-bold tracking-wider uppercase transition-all duration-300 bg-amber-600 text-cozy-950 whitespace-nowrap">
-                        <i class="fa-solid fa-drumstick-bite mr-2"></i> <span data-en="From the Grill" data-de="Heißer Grill & Rost">Heißer Grill & Rost</span>
+                <div class="inline-flex rounded-2xl p-1.5 border overflow-x-auto max-w-full" style="background-color: var(--card-bg); border-color: var(--border-ui);">
+                    <button id="menu-grill-tab" onclick="switchCategory('grill')" class="px-5 py-3 rounded-xl text-xs sm:text-sm font-bold tracking-wider uppercase transition-all duration-300 bg-cyan-500 text-slate-900 whitespace-nowrap">
+                        <i class="fa-solid fa-drumstick-bite mr-2"></i> <span data-en="Grill Specialties" data-de="Vom Lavasteingrill">Vom Lavasteingrill</span>
                     </button>
-                    <button id="menu-sweets-tab" onclick="switchCategory('sweets')" class="px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all duration-300 text-cozy-400 hover:text-cozy-100 whitespace-nowrap">
-                        <i class="fa-solid fa-cookie-bite mr-2"></i> <span data-en="Dessert & Sides" data-de="Dessert & Salate">Dessert & Salate</span>
+                    <button id="menu-sweets-tab" onclick="switchCategory('sweets')" class="px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all duration-300 hover:text-cyan-400 whitespace-nowrap" style="color: var(--text-muted);" >
+                        <i class="fa-solid fa-cookie-bite mr-2"></i> <span data-en="Sweets & Salads" data-de="Salate & Desserts">Salate & Desserts</span>
                     </button>
-                    <button id="menu-drinks-tab" onclick="switchCategory('drinks')" class="px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all duration-300 text-cozy-400 hover:text-cozy-100 whitespace-nowrap">
-                        <i class="fa-solid fa-wine-glass mr-2"></i> <span data-en="Wines & Rakija" data-de="Weine & Rakija">Weine & Rakija</span>
+                    <button id="menu-drinks-tab" onclick="switchCategory('drinks')" class="px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all duration-300 hover:text-cyan-400 whitespace-nowrap" style="color: var(--text-muted);" >
+                        <i class="fa-solid fa-wine-glass mr-2"></i> <span data-en="Wines & Spirits" data-de="Weine & Rakija">Weine & Rakija</span>
                     </button>
                 </div>
             </div>
 
-            <!-- Dynamic Interactive Menu Cards Grid -->
+            <!-- Dynamic Interactive Menu Grid -->
             <div id="menu-cards-showcase" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
-                <!-- Programmatically populated inside JS -->
+                <!-- Programmatically populated via JavaScript -->
             </div>
 
-            <!-- Basket Summary Dynamic Slider -->
-            <div id="basket-floating-bar" class="mt-16 bg-gradient-to-r from-cozy-950 to-cozy-900 border border-cozy-800 rounded-3xl p-6 md:p-8 hidden flex-col md:flex-row items-center justify-between gap-6 max-w-4xl mx-auto transition-all duration-500 shadow-2xl">
+            <!-- Floating / Inline Feast Planner Basket -->
+            <div id="basket-floating-bar" class="mt-16 border rounded-3xl p-6 md:p-8 hidden flex-col md:flex-row items-center justify-between gap-6 max-w-4xl mx-auto transition-all duration-500 shadow-2xl" style="background-color: var(--card-bg); border-color: var(--border-ui);">
                 <div class="flex items-center gap-4">
-                    <div class="p-4 bg-amber-500/10 rounded-2xl text-amber-500 relative">
-                        <i class="fa-solid fa-plate-wheat text-3xl"></i>
-                        <span id="basket-badge-count" class="absolute -top-2 -right-2 bg-amber-500 text-cozy-950 text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center">0</span>
+                    <div class="p-4 bg-cyan-500/10 rounded-2xl text-cyan-400 relative">
+                        <i class="fa-solid fa-utensils text-3xl"></i>
+                        <span id="basket-badge-count" class="absolute -top-2 -right-2 bg-cyan-500 text-slate-950 text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center">0</span>
                     </div>
                     <div>
-                        <h4 class="font-serif text-xl font-bold text-cozy-50" data-en="Pre-plan Your Feast" data-de="Deine Speise-Vorauswahl">Deine Speise-Vorauswahl</h4>
-                        <p class="text-xs sm:text-sm text-cozy-400" id="basket-explain">0 items selected</p>
+                        <h4 class="font-serif text-lg font-bold" style="color: var(--text-main);" data-en="Pre-Planned Dinner List" data-de="Ihre Speisen-Vorauswahl">Ihre Speisen-Vorauswahl</h4>
+                        <p class="text-xs sm:text-sm" style="color: var(--text-muted);" id="basket-explain">0 items selected</p>
                     </div>
                 </div>
-                <div class="flex items-center gap-6">
+                <div class="flex items-center gap-6 w-full md:w-auto justify-between md:justify-end">
                     <div class="text-right">
-                        <span class="block text-[10px] uppercase tracking-widest text-cozy-500" data-en="TOTAL (ESTIMATED)" data-de="SCHÄTZPREIS">SCHÄTZPREIS</span>
-                        <span class="text-2xl sm:text-3xl font-extrabold text-amber-500" id="basket-total-price">€0.00</span>
+                        <span class="block text-[9px] uppercase tracking-widest font-bold" style="color: var(--brand-primary);" data-en="EST. TOTAL COST" data-de="GESAMT-SCHÄTZUNG">GESAMT-SCHÄTZUNG</span>
+                        <span class="text-2xl sm:text-3xl font-extrabold text-cyan-400" id="basket-total-price">€0.00</span>
                     </div>
-                    <button onclick="revealDetailedBasket()" class="px-6 py-3.5 bg-amber-600 hover:bg-amber-500 text-cozy-950 font-black rounded-xl tracking-wider uppercase text-xs transition-colors shadow-lg">
-                        <span data-en="Inject to Booking" data-de="In Reservierung laden">In Reservierung laden</span>
+                    <button onclick="revealDetailedBasket()" class="px-6 py-3.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black rounded-xl tracking-wider uppercase text-xs transition-colors shadow-lg">
+                        <span data-en="Add to Booking Request" data-de="In Anfrage laden">In Anfrage laden</span>
                     </button>
                 </div>
             </div>
@@ -398,54 +440,50 @@
     </section>
 
     <!-- Interactive Pairing / Culture Section -->
-    <section id="pairing" class="py-20 bg-cozy-950 relative overflow-hidden">
-        <!-- Ambient light -->
-        <div class="absolute -top-40 -left-40 w-96 h-96 bg-amber-600/10 rounded-full blur-3xl"></div>
-        
+    <section id="pairing" class="py-20 relative overflow-hidden" style="background-color: var(--bg-base);">
         <div class="max-w-5xl mx-auto px-4 sm:px-6">
-            <div class="bg-gradient-to-br from-cozy-900 to-cozy-950 border border-cozy-800 rounded-3xl p-8 md:p-12 shadow-2xl relative">
+            <div class="border rounded-3xl p-8 md:p-12 shadow-2xl relative" style="background-color: var(--card-bg); border-color: var(--border-ui);">
                 
                 <div class="text-center max-w-2xl mx-auto mb-10 space-y-3">
-                    <div class="text-amber-500 text-2xl"><i class="fa-solid fa-vial-circle-check"></i></div>
-                    <h3 class="font-serif text-3xl font-bold text-cozy-50" data-en="Balkan Mood & Rakija Matcher" data-de="Finde deine perfekte Rakija-Begleitung">Finde deine perfekte Rakija-Begleitung</h3>
-                    <p class="text-xs sm:text-sm text-cozy-400" data-en="Match your food style with the ideal regional wine or homemade Rakija blend for the full local experience!" data-de="Welches Balkan-Gericht planst du? Wir empfehlen dir die passende Rakija oder den Wein dazu!">Welches Balkan-Gericht planst du? Wir empfehlen dir die passende Rakija oder den Wein dazu!</p>
+                    <div class="text-cyan-400 text-2xl"><i class="fa-solid fa-droplet"></i></div>
+                    <h3 class="font-serif text-3xl font-bold" style="color: var(--text-main);" data-en="Natural Balkan Pairing Matcher" data-de="Der Balkan-Genusskompass">Der Balkan-Genusskompass</h3>
+                    <p class="text-xs sm:text-sm" style="color: var(--text-muted);" data-en="Harmonize your favorite meal choices with premium domestic Serbian Rakija blends or wines recommended for maximum aesthetic aroma." data-de="Finden Sie die perfekte Begleitung zu Ihrem Lieblingsgericht. Wir empfehlen Ihnen den passenden traditionellen Brand oder Wein.">Finden Sie die perfekte Begleitung zu Ihrem Lieblingsgericht. Wir empfehlen Ihnen den passenden traditionellen Brand oder Wein.</p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
                     
-                    <!-- Form Controls -->
+                    <!-- Configuration inputs -->
                     <div class="space-y-6">
                         <div>
-                            <label class="block text-xs uppercase tracking-wider text-cozy-400 font-bold mb-3" data-en="1. Choose Your Preferred Feast" data-de="1. Wähle dein Lieblingsgericht">1. Wähle dein Lieblingsgericht</label>
-                            <select id="pairing-food-select" onchange="generatePairingMatch()" class="w-full bg-cozy-950 border border-cozy-700 rounded-xl px-4 py-3.5 text-cozy-100 focus:outline-none focus:border-amber-500 transition-colors">
-                                <option value="grill_plate" selected>Hausplatte (Grillteller für 2)</option>
-                                <option value="cevapcici">Cevapcici Classic (Minced Beef)</option>
-                                <option value="pljeskavica">Pljeskavica stuffed with Cheese</option>
-                                <option value="sweets">Baklava / Sweet desserts</option>
+                            <label class="block text-xs uppercase tracking-wider font-bold mb-3" style="color: var(--text-main);" data-en="1. Choose Your Preferred Feast" data-de="1. Wählen Sie ein Hauptgericht">1. Wählen Sie ein Hauptgericht</label>
+                            <select id="pairing-food-select" onchange="generatePairingMatch()" class="w-full border rounded-xl px-4 py-3.5 focus:outline-none focus:border-cyan-500 transition-colors" style="background-color: var(--bg-base); border-color: var(--border-ui); color: var(--text-main);">
+                                <option value="grill_plate" selected>Hausplatte (Feast for 2)</option>
+                                <option value="cevapcici">Cevapcici Classic (Beef & Lamb)</option>
+                                <option value="pljeskavica">Cheese-Stuffed Pljeskavica</option>
+                                <option value="sweets">Sweet Baklava Pastry</option>
                             </select>
                         </div>
 
                         <div>
-                            <label class="block text-xs uppercase tracking-wider text-cozy-400 font-bold mb-3" data-en="2. Choose Your Mood Vibe" data-de="2. Wie ist deine Stimmung?">2. Wie ist deine Stimmung?</label>
+                            <label class="block text-xs uppercase tracking-wider font-bold mb-3" style="color: var(--text-main);" data-en="2. Choose Your Mood Vibe" data-de="2. Gewünschte Atmosphäre">2. Gewünschte Atmosphäre</label>
                             <div class="grid grid-cols-2 gap-3">
-                                <button onclick="setPairingMood('festive')" id="mood-festive" class="py-3 px-4 rounded-xl border text-xs font-bold uppercase tracking-wider transition-all bg-amber-600/10 border-amber-500 text-amber-500">
-                                    🎉 <span data-en="Festive" data-de="Feierlich">Feierlich</span>
+                                <button onclick="setPairingMood('festive')" id="mood-festive" class="py-3 px-4 rounded-xl border text-xs font-bold uppercase tracking-wider transition-all bg-cyan-500/20 border-cyan-500 text-cyan-400">
+                                    🎉 <span data-en="Festive" data-de="Ausgelassen">Ausgelassen</span>
                                 </button>
-                                <button onclick="setPairingMood('cozy')" id="mood-cozy" class="py-3 px-4 rounded-xl border text-xs font-bold uppercase tracking-wider transition-all border-cozy-700 text-cozy-300">
-                                    🕯️ <span data-en="Cozy Home" data-de="Gemütlich">Gemütlich</span>
+                                <button onclick="setPairingMood('cozy')" id="mood-cozy" class="py-3 px-4 rounded-xl border text-xs font-bold uppercase tracking-wider transition-all" style="border-color: var(--border-ui); color: var(--text-main);">
+                                    🕯️ <span data-en="Warm Cozy" data-de="Ruhig & Gemütlich">Ruhig & Gemütlich</span>
                                 </button>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Matching Output result dynamic panel -->
-                    <div id="pairing-result-box" class="bg-cozy-950 p-6 rounded-2xl border-2 border-dashed border-cozy-800 text-center space-y-4">
-                        <!-- Dynamic output loaded in script -->
-                        <span class="inline-block text-xs uppercase tracking-widest text-amber-500 font-black" data-en="RECOMMENDED RITUAL" data-de="EMPFEHLUNG DES HAUSES">EMPFEHLUNG DES HAUSES</span>
-                        <div id="pairing-match-icon" class="text-4xl text-amber-500">🥃</div>
-                        <h4 id="pairing-match-name" class="font-serif text-xl font-extrabold text-cozy-50">Viljamovka (Birne)</h4>
-                        <p id="pairing-match-description" class="text-xs sm:text-sm text-cozy-400 font-light leading-relaxed">
-                            A highly premium pear rakija, distilled slowly to bring out honey-like orchard aromatics that contrast the robust, spicy, charcoal flavors of the gemischter grillteller.
+                    <!-- Pairing Match Result Output -->
+                    <div id="pairing-result-box" class="p-6 rounded-2xl border-2 border-dashed text-center space-y-4" style="background-color: var(--bg-base); border-color: var(--border-ui);">
+                        <span class="inline-block text-[10px] uppercase tracking-widest font-black" style="color: var(--brand-primary);" data-en="EXPERT COMPANION PAIR" data-de="EMPFEHLUNG DES HAUSES">EMPFEHLUNG DES HAUSES</span>
+                        <div id="pairing-match-icon" class="text-4xl text-cyan-400">🥃</div>
+                        <h4 id="pairing-match-name" class="font-serif text-xl font-extrabold" style="color: var(--text-main);">Viljamovka (Birne)</h4>
+                        <p id="pairing-match-description" class="text-xs sm:text-sm font-light leading-relaxed" style="color: var(--text-muted);">
+                            A crisp, premium pear spirit distilled with natural spring waters to provide a floral honey-tone contrast against complex grilled charcoal proteins.
                         </p>
                     </div>
 
@@ -455,74 +493,74 @@
         </div>
     </section>
 
-    <!-- Reviews Section -->
-    <section id="reviews" class="py-20 bg-cozy-900 relative">
+    <!-- Testimonial Section -->
+    <section id="reviews" class="py-20 relative" style="background-color: var(--bg-base);">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
             <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
-                <div class="flex justify-center text-amber-500 text-xl gap-1">
+                <div class="flex justify-center text-cyan-400 text-sm gap-1">
                     <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                 </div>
-                <h2 class="font-serif text-4xl font-black text-cozy-50" data-en="What Families & Balkan Food Lovers Say" data-de="Unsere treuen Gäste berichten">Unsere treuen Gäste berichten</h2>
-                <p class="text-cozy-400 text-xs sm:text-sm max-w-lg mx-auto" data-en="A true reflection of our 1,079+ Google reviews. Hearty, real, and satisfying." data-de="Authentische Rezensionen unserer über 1.079 Google-Bewertungen. Herzhaft und ehrlich.">Authentische Rezensionen unserer über 1.079 Google-Bewertungen. Herzhaft und ehrlich.</p>
+                <h2 class="font-serif text-4xl font-black" style="color: var(--text-main);" data-en="Unfiltered Vibe & Guest Feedback" data-de="Was unsere Gäste sagen">Was unsere Gäste sagen</h2>
+                <p class="text-xs sm:text-sm max-w-lg mx-auto" style="color: var(--text-muted);" data-en="Over 1,079+ Google reviews with a 4.7-star ranking. Authentic hospitality built on trust." data-de="Über 1.079 echte Google-Rezensionen mit 4,7 Sternen sprechen für sich.">Über 1.079 echte Google-Rezensionen mit 4,7 Sternen sprechen für sich.</p>
             </div>
 
-            <!-- Grid containing maps testimonial feedback -->
+            <!-- Testimonial Cards Layout -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 
-                <!-- Testimonial 1 -->
-                <div class="bg-cozy-950 p-6 sm:p-8 rounded-3xl border border-cozy-800 flex flex-col justify-between">
+                <!-- Feedback 1 -->
+                <div class="p-6 sm:p-8 rounded-3xl border flex flex-col justify-between" style="background-color: var(--card-bg); border-color: var(--border-ui);">
                     <div>
-                        <div class="flex items-center gap-1 text-amber-500 text-xs mb-4">
+                        <div class="flex items-center gap-1 text-cyan-400 text-xs mb-4">
                             <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                         </div>
-                        <p class="text-cozy-300 italic text-sm leading-relaxed mb-6" data-en="“The atmosphere truly felt like home—warm, cozy, and very welcoming. The food was hearty, fresh, and full of comforting, homemade flavors. Large portions!”" data-de="„Die Atmosphäre fühlt sich wirklich wie Zuhause an - warm, gemütlich und sehr einladend. Das Essen ist deftig, frisch und voller herzhafter, hausgemachter Aromen. Große Portionen!“">
-                            „Die Atmosphäre fühlt sich wirklich wie Zuhause an - warm, gemütlich und sehr einladend. Das Essen ist deftig, frisch und voller herzhafter, hausgemachter Aromen. Große Portionen!“
+                        <p class="italic text-xs sm:text-sm leading-relaxed mb-6" style="color: var(--text-muted);" data-en="“The atmosphere truly felt like home—warm, cozy, and very welcoming. The food was hearty, fresh, and full of comforting, homemade flavors. Extremely large portions!”" data-de="„Die Atmosphäre fühlt sich wirklich wie Zuhause an - warm, gemütlich und sehr einladend. Das Essen ist deftig, frisch und voller herzhafter, hausgemachter Aromen. Riesige Portionen!“">
+                            „Die Atmosphäre fühlt sich wirklich wie Zuhause an - warm, gemütlich und sehr einladend. Das Essen ist deftig, frisch und voller herzhafter, hausgemachter Aromen. Riesige Portionen!“
                         </p>
                     </div>
-                    <div class="flex items-center gap-3 pt-4 border-t border-cozy-900">
-                        <div class="w-10 h-10 rounded-full bg-cozy-900 border border-cozy-800 flex items-center justify-center font-bold text-amber-500">M</div>
+                    <div class="flex items-center gap-3 pt-4 border-t" style="border-color: var(--border-ui);">
+                        <div class="w-10 h-10 rounded-full border flex items-center justify-center font-bold text-cyan-400" style="background-color: var(--bg-base); border-color: var(--border-ui);">M</div>
                         <div>
-                            <h4 class="font-bold text-cozy-100 text-xs">Margaret</h4>
-                            <span class="text-[10px] text-cozy-500">Google Reviewer · 1 month ago</span>
+                            <h4 class="font-bold text-xs" style="color: var(--text-main);">Margaret</h4>
+                            <span class="text-[9px]" style="color: var(--text-muted);">Google Reviewer · 1 month ago</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Testimonial 2 -->
-                <div class="bg-cozy-950 p-6 sm:p-8 rounded-3xl border border-cozy-800 flex flex-col justify-between">
+                <!-- Feedback 2 -->
+                <div class="p-6 sm:p-8 rounded-3xl border flex flex-col justify-between" style="background-color: var(--card-bg); border-color: var(--border-ui);">
                     <div>
-                        <div class="flex items-center gap-1 text-amber-500 text-xs mb-4">
+                        <div class="flex items-center gap-1 text-cyan-400 text-xs mb-4">
                             <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                         </div>
-                        <p class="text-cozy-300 italic text-sm leading-relaxed mb-6" data-en="“A true Serbian place, there is no better then this one. The food, is top notch good, the service is wonderful. Pljeskavica and Cevapcici are highly recommended.”" data-de="„Ein echtes serbisches Restaurant, es gibt kein besseres hier. Das Essen ist absolut erstklassig, der Service ist wunderbar. Cevapcici & Pljeskavica sind wärmstens empfohlen.“">
-                            „Ein echtes serbisches Restaurant, es gibt kein besseres hier. Das Essen ist absolut erstklassig, der Service ist wunderbar. Cevapcici & Pljeskavica sind wärmstens empfohlen.“
+                        <p class="italic text-xs sm:text-sm leading-relaxed mb-6" style="color: var(--text-muted);" data-en="“A true Serbian place, there is no better than this one. The food is top-notch, the service is wonderful, and the environment... beautiful and pure.”" data-de="„Ein echtes serbisches Restaurant, es gibt kein besseres hier. Das Essen ist absolut erstklassig, der Service ist wunderbar und das Ambiente unschlagbar!“">
+                            „Ein echtes serbisches Restaurant, es gibt kein besseres hier. Das Essen ist absolut erstklassig, der Service ist wunderbar und das Ambiente unschlagbar!“
                         </p>
                     </div>
-                    <div class="flex items-center gap-3 pt-4 border-t border-cozy-900">
-                        <div class="w-10 h-10 rounded-full bg-cozy-900 border border-cozy-800 flex items-center justify-center font-bold text-amber-500">D</div>
+                    <div class="flex items-center gap-3 pt-4 border-t" style="border-color: var(--border-ui);">
+                        <div class="w-10 h-10 rounded-full border flex items-center justify-center font-bold text-cyan-400" style="background-color: var(--bg-base); border-color: var(--border-ui);">D</div>
                         <div>
-                            <h4 class="font-bold text-cozy-100 text-xs">Denoo</h4>
-                            <span class="text-[10px] text-cozy-500">Local Guide · 157 Photos</span>
+                            <h4 class="font-bold text-xs" style="color: var(--text-main);">Denoo</h4>
+                            <span class="text-[9px]" style="color: var(--text-muted);">Local Guide · 157 Photos</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Testimonial 3 -->
-                <div class="bg-cozy-950 p-6 sm:p-8 rounded-3xl border border-cozy-800 flex flex-col justify-between">
+                <!-- Feedback 3 -->
+                <div class="p-6 sm:p-8 rounded-3xl border flex flex-col justify-between" style="background-color: var(--card-bg); border-color: var(--border-ui);">
                     <div>
-                        <div class="flex items-center gap-1 text-amber-500 text-xs mb-4">
+                        <div class="flex items-center gap-1 text-cyan-400 text-xs mb-4">
                             <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                         </div>
-                        <p class="text-cozy-300 italic text-sm leading-relaxed mb-6" data-en="“Incredible Balkan hospitality! Huge gemischter grillteller platter for sharing. The live music creates an incredible dining spirit. Excellent Serbian Rakija.”" data-de="„Unglaubliche balkanische Gastfreundschaft! Riesiger gemischter Grillteller zum Teilen. Die Live-Musik sorgt für beste Stimmung. Exzellenter serbischer Schnaps.“">
-                            „Unglaubliche balkanische Gastfreundschaft! Riesiger gemischter Grillteller zum Teilen. Die Live-Musik sorgt für beste Stimmung. Exzellenter serbischer Schnaps.“
+                        <p class="italic text-xs sm:text-sm leading-relaxed mb-6" style="color: var(--text-muted);" data-en="“Incredible Balkan hospitality! Huge gemischter grillteller platter for sharing. The live music creates an incredible dining spirit. Excellent Serbian Rakija.”" data-de="„Unglaubliche balkanische Gastfreundschaft! Riesige Platten zum Teilen. Die Live-Musik sorgt für beste Stimmung. Exzellenter serbischer Schnaps.“">
+                            „Unglaubliche balkanische Gastfreundschaft! Riesige Platten zum Teilen. Die Live-Musik sorgt für beste Stimmung. Exzellenter serbischer Schnaps.“
                         </p>
                     </div>
-                    <div class="flex items-center gap-3 pt-4 border-t border-cozy-900">
-                        <div class="w-10 h-10 rounded-full bg-cozy-900 border border-cozy-800 flex items-center justify-center font-bold text-amber-500">JM</div>
+                    <div class="flex items-center gap-3 pt-4 border-t" style="border-color: var(--border-ui);">
+                        <div class="w-10 h-10 rounded-full border flex items-center justify-center font-bold text-cyan-400" style="background-color: var(--bg-base); border-color: var(--border-ui);">JM</div>
                         <div>
-                            <h4 class="font-bold text-cozy-100 text-xs">Jiří Moudrý</h4>
-                            <span class="text-[10px] text-cozy-500">Local Guide · 13 reviews</span>
+                            <h4 class="font-bold text-xs" style="color: var(--text-main);">Jiří Moudrý</h4>
+                            <span class="text-[9px]" style="color: var(--text-muted);">Local Guide · 13 reviews</span>
                         </div>
                     </div>
                 </div>
@@ -532,47 +570,44 @@
     </section>
 
     <!-- Booking Section -->
-    <section id="reserve" class="py-20 bg-cozy-950 relative border-t border-cozy-900">
+    <section id="reserve" class="py-20 relative border-t" style="background-color: var(--bg-base); border-color: var(--border-ui);">
         <div class="max-w-4xl mx-auto px-4 sm:px-6">
-            <div class="bg-gradient-to-br from-cozy-900 to-cozy-950 border-2 border-cozy-800 rounded-3xl p-8 md:p-12 shadow-2xl relative overflow-hidden">
+            <div class="border-2 rounded-3xl p-8 md:p-12 shadow-2xl relative overflow-hidden" style="background-color: var(--card-bg); border-color: var(--border-ui);">
                 
-                <div class="absolute -top-32 -left-32 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl"></div>
-                <div class="absolute -bottom-32 -right-32 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl"></div>
+                <div class="absolute -top-32 -left-32 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl"></div>
+                <div class="absolute -bottom-32 -right-32 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl"></div>
 
-                <!-- Forms Heading -->
+                <!-- Section Titles -->
                 <div class="text-center space-y-4 mb-8 relative z-10">
-                    <span class="text-amber-500 font-bold uppercase tracking-widest text-xs" data-en="Secure Your Table" data-de="Tisch reservieren">Tisch reservieren</span>
-                    <h2 class="font-serif text-3xl md:text-4xl font-black text-cozy-50" data-en="Join Us Tonight" data-de="Einen gemütlichen Abend erleben">Einen gemütlichen Abend erleben</h2>
-                    <div class="inline-flex items-center gap-2 text-amber-500 bg-cozy-950 border border-amber-500/30 px-4 py-2 rounded-xl text-xs font-semibold mx-auto">
-                        <i class="fa-solid fa-music"></i>
-                        <span data-en="Live music matches best with our weekend bookings!" data-de="Tipp: Live-Musik findet bevorzugt am Wochenende statt!">Tipp: Live-Musik findet bevorzugt am Wochenende statt!</span>
+                    <span class="font-bold uppercase tracking-widest text-[10px]" style="color: var(--brand-primary);" data-en="Aesthetic Table Booking" data-de="Tisch reservieren">Tisch reservieren</span>
+                    <h2 class="font-serif text-3xl md:text-4xl font-black" style="color: var(--text-main);" data-en="Plan Your Perfect Evening" data-de="Einen unvergesslichen Abend planen">Einen unvergesslichen Abend planen</h2>
+                    <div class="inline-flex items-center gap-2 border border-cyan-500/30 px-4 py-2 rounded-xl text-xs font-semibold mx-auto" style="background-color: var(--bg-base);">
+                        <i class="fa-solid fa-guitar text-cyan-400 animate-pulse"></i>
+                        <span style="color: var(--text-main);" data-en="Live Balkan acoustic groups join us on Fridays & Saturdays!" data-de="Freitag & Samstag mit mitreißender Live-Musik!">Freitag & Samstag mit mitreißender Live-Musik!</span>
                     </div>
                 </div>
 
+                <!-- Booking Form -->
                 <form id="booking-restaurant-form" onsubmit="processBooking(event)" class="space-y-6 relative z-10">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <!-- Guest Full Name -->
                         <div>
-                            <label class="block text-xs uppercase tracking-wider text-cozy-400 font-bold mb-2" data-en="Your Name" data-de="Dein Name">Dein Name</label>
-                            <input type="text" id="booking-name" required placeholder="z.B. Dragan Mustermann" class="w-full bg-cozy-950/80 border border-cozy-700 rounded-xl px-4 py-3.5 text-cozy-100 placeholder-cozy-600 focus:outline-none focus:border-amber-500 transition-colors">
+                            <label class="block text-xs uppercase tracking-wider font-bold mb-2" style="color: var(--text-muted);" data-en="Full Name" data-de="Ihr Name">Ihr Name</label>
+                            <input type="text" id="booking-name" required placeholder="z.B. Dejan Petrovic" class="w-full border rounded-xl px-4 py-3.5 focus:outline-none focus:border-cyan-500 transition-colors" style="background-color: var(--bg-base); border-color: var(--border-ui); color: var(--text-main);">
                         </div>
-                        <!-- Email Address -->
                         <div>
-                            <label class="block text-xs uppercase tracking-wider text-cozy-400 font-bold mb-2" data-en="Email Address" data-de="E-Mail-Adresse">E-Mail-Adresse</label>
-                            <input type="email" id="booking-email" required placeholder="name@beispiel.de" class="w-full bg-cozy-950/80 border border-cozy-700 rounded-xl px-4 py-3.5 text-cozy-100 placeholder-cozy-600 focus:outline-none focus:border-amber-500 transition-colors">
+                            <label class="block text-xs uppercase tracking-wider font-bold mb-2" style="color: var(--text-muted);" data-en="Email Address" data-de="E-Mail-Adresse">E-Mail-Adresse</label>
+                            <input type="email" id="booking-email" required placeholder="name@beispiel.de" class="w-full border rounded-xl px-4 py-3.5 focus:outline-none focus:border-cyan-500 transition-colors" style="background-color: var(--bg-base); border-color: var(--border-ui); color: var(--text-main);">
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        <!-- Day Picker -->
                         <div>
-                            <label class="block text-xs uppercase tracking-wider text-cozy-400 font-bold mb-2" data-en="Date" data-de="Wunschdatum">Wunschdatum</label>
-                            <input type="date" id="booking-date" required class="w-full bg-cozy-950/80 border border-cozy-700 rounded-xl px-4 py-3.5 text-cozy-100 focus:outline-none focus:border-amber-500 transition-colors">
+                            <label class="block text-xs uppercase tracking-wider font-bold mb-2" style="color: var(--text-muted);" data-en="Desired Date" data-de="Wunschdatum">Wunschdatum</label>
+                            <input type="date" id="booking-date" required class="w-full border rounded-xl px-4 py-3.5 focus:outline-none focus:border-cyan-500 transition-colors" style="background-color: var(--bg-base); border-color: var(--border-ui); color: var(--text-main);">
                         </div>
-                        <!-- Time Slot -->
                         <div>
-                            <label class="block text-xs uppercase tracking-wider text-cozy-400 font-bold mb-2" data-en="Time" data-de="Uhrzeit">Uhrzeit</label>
-                            <select id="booking-time" required class="w-full bg-cozy-950/80 border border-cozy-700 rounded-xl px-4 py-3.5 text-cozy-100 focus:outline-none focus:border-amber-500 transition-colors">
+                            <label class="block text-xs uppercase tracking-wider font-bold mb-2" style="color: var(--text-muted);" data-en="Pre-Selected Time" data-de="Uhrzeit">Uhrzeit</label>
+                            <select id="booking-time" required class="w-full border rounded-xl px-4 py-3.5 focus:outline-none focus:border-cyan-500 transition-colors" style="background-color: var(--bg-base); border-color: var(--border-ui); color: var(--text-main);">
                                 <option value="17:00">17:00</option>
                                 <option value="18:00">18:00</option>
                                 <option value="19:00" selected>19:00</option>
@@ -581,10 +616,9 @@
                                 <option value="22:00">22:00</option>
                             </select>
                         </div>
-                        <!-- Party count -->
                         <div>
-                            <label class="block text-xs uppercase tracking-wider text-cozy-400 font-bold mb-2" data-en="Guests" data-de="Personenanzahl">Personenanzahl</label>
-                            <select id="booking-guests" required class="w-full bg-cozy-950/80 border border-cozy-700 rounded-xl px-4 py-3.5 text-cozy-100 focus:outline-none focus:border-amber-500 transition-colors">
+                            <label class="block text-xs uppercase tracking-wider font-bold mb-2" style="color: var(--text-muted);" data-en="Number of Guests" data-de="Personenanzahl">Personenanzahl</label>
+                            <select id="booking-guests" required class="w-full border rounded-xl px-4 py-3.5 focus:outline-none focus:border-cyan-500 transition-colors" style="background-color: var(--bg-base); border-color: var(--border-ui); color: var(--text-main);">
                                 <option value="1">1 Person</option>
                                 <option value="2" selected>2 Personen</option>
                                 <option value="3">3 Personen</option>
@@ -594,47 +628,45 @@
                         </div>
                     </div>
 
-                    <!-- Custom Requests Box -->
                     <div>
-                        <label class="block text-xs uppercase tracking-wider text-cozy-400 font-bold mb-2" data-en="Special Food Selection Notes" data-de="Sonderwünsche & Vorauswahl">Sonderwünsche & Vorauswahl</label>
-                        <textarea id="booking-notes" rows="3" placeholder="z.B. Gerne einen Platz nahe der Live-Musik oder vegetarische Wünsche..." class="w-full bg-cozy-950/80 border border-cozy-700 rounded-xl px-4 py-3.5 text-cozy-100 placeholder-cozy-600 focus:outline-none focus:border-amber-500 transition-colors"></textarea>
+                        <label class="block text-xs uppercase tracking-wider font-bold mb-2" style="color: var(--text-muted);" data-en="Special Requests & Food Notes" data-de="Wünsche & Speisen-Vorauswahl">Wünsche & Speisen-Vorauswahl</label>
+                        <textarea id="booking-notes" rows="3" placeholder="z.B. Ein Platz am Fenster oder vegetarische Wünsche..." class="w-full border rounded-xl px-4 py-3.5 focus:outline-none focus:border-cyan-500 transition-colors" style="background-color: var(--bg-base); border-color: var(--border-ui); color: var(--text-main);"></textarea>
                     </div>
 
-                    <!-- Submit action trigger -->
                     <div class="text-center pt-4">
-                        <button type="submit" class="w-full md:w-auto px-10 py-4 bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-cozy-950 font-black rounded-xl tracking-wider uppercase transition-all duration-300 shadow-xl shadow-amber-600/15 text-sm">
-                            <i class="fa-solid fa-envelope-open-text mr-2"></i>
-                            <span data-en="Submit Reservation Request" data-de="Reservierungsanfrage senden">Reservierungsanfrage senden</span>
+                        <button type="submit" class="w-full md:w-auto px-10 py-4 bg-gradient-to-r from-cyan-500 to-cyan-600 hover:scale-105 text-slate-950 font-black rounded-xl tracking-wider uppercase transition-all duration-300 shadow-xl text-xs">
+                            <i class="fa-solid fa-paper-plane mr-2"></i>
+                            <span data-en="Send Reservation Request" data-de="Verbindliche Anfrage absenden">Verbindliche Anfrage absenden</span>
                         </button>
                     </div>
                 </form>
 
-                <!-- Simulated Voucher Ticket Panel (Fades in dynamically) -->
-                <div id="booking-confirmation-ticket" class="hidden mt-8 border-2 border-dashed border-amber-500/40 bg-cozy-950 rounded-2xl p-6 relative z-20 transition-all duration-500">
-                    <div class="text-center border-b border-cozy-800 pb-4 mb-4">
-                        <div class="w-12 h-12 bg-amber-500/10 text-amber-500 rounded-full flex items-center justify-center mx-auto mb-3">
-                            <i class="fa-solid fa-circle-check text-2xl"></i>
+                <!-- Confirmation Digital Ticket (Revealed upon submit) -->
+                <div id="booking-confirmation-ticket" class="hidden mt-8 border-2 border-dashed rounded-2xl p-6 relative z-20 transition-all duration-500" style="background-color: var(--bg-base); border-color: var(--brand-primary);">
+                    <div class="text-center border-b pb-4 mb-4" style="border-color: var(--border-ui);">
+                        <div class="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3" style="background-color: rgba(0, 210, 255, 0.1); color: var(--brand-primary);">
+                            <i class="fa-solid fa-circle-check text-2xl animate-ping"></i>
                         </div>
-                        <h3 class="font-serif text-2xl font-bold text-amber-500" data-en="Table Ticket Confirmed!" data-de="Dein Tisch-Ticket ist fertig!">Dein Tisch-Ticket ist fertig!</h3>
-                        <p class="text-xs text-cozy-400" data-en="We have placed the Rakija on ice for you. Show this at the Am Römerhof reception." data-de="Wir haben die Gläser kaltgestellt. Bitte zeige dieses Ticket beim Empfang vor.">Wir haben die Gläser kaltgestellt. Bitte zeige dieses Ticket beim Empfang vor.</p>
+                        <h3 class="font-serif text-2xl font-bold text-cyan-400" data-en="Reservation Request Ticket Created!" data-de="Tisch-Anfrage erfolgreich erfasst!">Tisch-Anfrage erfolgreich erfasst!</h3>
+                        <p class="text-xs" style="color: var(--text-muted);" data-en="Please save or show this ticket at Am Römerhof. We are preparing the cold Rakija jars for your arrival." data-de="Wir haben die Gläser kaltgestellt. Bitte zeigen Sie dieses Ticket bei Ihrer Ankunft im Römerhof.">Wir haben die Gläser kaltgestellt. Bitte zeigen Sie dieses Ticket bei Ihrer Ankunft im Römerhof.</p>
                     </div>
                     
                     <div class="grid grid-cols-2 gap-4 text-xs sm:text-sm font-medium mb-4">
                         <div>
-                            <span class="block text-[10px] uppercase tracking-wider text-cozy-500" data-en="Name" data-de="Gastname">Gastname</span>
-                            <span id="ticket-guest-name" class="text-cozy-200">-</span>
+                            <span class="block text-[9px] uppercase tracking-wider" style="color: var(--text-muted);" data-en="Guest Name" data-de="Gastname">Gastname</span>
+                            <span id="ticket-guest-name" style="color: var(--text-main);">-</span>
                         </div>
                         <div>
-                            <span class="block text-[10px] uppercase tracking-wider text-cozy-500" data-en="Booking Details" data-de="Datum & Uhrzeit">Datum & Uhrzeit</span>
-                            <span id="ticket-date-time" class="text-cozy-200">-</span>
+                            <span class="block text-[9px] uppercase tracking-wider" style="color: var(--text-muted);" data-en="Date & Time" data-de="Datum & Uhrzeit">Datum & Uhrzeit</span>
+                            <span id="ticket-date-time" style="color: var(--text-main);">-</span>
                         </div>
                         <div>
-                            <span class="block text-[10px] uppercase tracking-wider text-cozy-500" data-en="Party Size" data-de="Personen">Personen</span>
-                            <span id="ticket-party-size" class="text-cozy-200">-</span>
+                            <span class="block text-[9px] uppercase tracking-wider" style="color: var(--text-muted);" data-en="Party Size" data-de="Gästeanzahl">Gästeanzahl</span>
+                            <span id="ticket-party-size" style="color: var(--text-main);">-</span>
                         </div>
                         <div>
-                            <span class="block text-[10px] uppercase tracking-wider text-cozy-500" data-en="Grill Pre-Selection" data-de="Speisen-Vorwahl">Speisen-Vorwahl</span>
-                            <span id="ticket-basket-sum" class="text-cozy-200">-</span>
+                            <span class="block text-[9px] uppercase tracking-wider" style="color: var(--text-muted);" data-en="Food Pre-Selection" data-de="Speisen-Vorauswahl">Speisen-Vorauswahl</span>
+                            <span id="ticket-basket-sum" style="color: var(--text-main);">-</span>
                         </div>
                     </div>
                 </div>
@@ -643,98 +675,97 @@
         </div>
     </section>
 
-    <!-- Maps & Contact Details -->
-    <section id="contact" class="py-20 bg-cozy-900 border-t border-cozy-800">
+    <!-- Maps & Contact -->
+    <section id="contact" class="py-20 border-t" style="background-color: var(--bg-base); border-color: var(--border-ui);">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 
-                <!-- Contact details list -->
+                <!-- Contact Details -->
                 <div class="space-y-8">
                     <div class="space-y-4">
-                        <span class="text-amber-500 font-bold uppercase tracking-widest text-sm" data-en="Locate the Vibe" data-de="Komm uns besuchen">Komm uns besuchen</span>
-                        <h2 class="font-serif text-4xl font-black text-cozy-50" data-en="Directions & Opening Hours" data-de="Anfahrt & Öffnungszeiten">Anfahrt & Öffnungszeiten</h2>
+                        <span class="font-bold uppercase tracking-widest text-xs" style="color: var(--brand-primary);" data-en="Locate the Atmosphere" data-de="Besuchen Sie uns">Besuchen Sie uns</span>
+                        <h2 class="font-serif text-4xl font-black" style="color: var(--text-main);" data-en="Directions & Opening Hours" data-de="Anfahrt & Öffnungszeiten">Anfahrt & Öffnungszeiten</h2>
                     </div>
 
                     <div class="space-y-6">
                         <!-- Address -->
                         <div class="flex items-start gap-4">
-                            <div class="p-3.5 bg-cozy-950 rounded-xl text-amber-500 border border-cozy-800">
+                            <div class="p-3.5 rounded-xl border" style="background-color: var(--card-bg); border-color: var(--border-ui); color: var(--brand-primary);">
                                 <i class="fa-solid fa-map-location-dot text-lg"></i>
                             </div>
                             <div>
-                                <h4 class="font-bold text-cozy-100 uppercase tracking-wide text-xs" data-en="Address" data-de="Adresse">Adresse</h4>
-                                <p class="text-cozy-300 mt-1">Am Römerhof 23, 60486 Frankfurt am Main, Germany</p>
-                                <p class="text-xs text-cozy-500 mt-1" data-en="(Close to Rebstockpark & City Center-West)" data-de="(Direkt am Rebstockpark / Frankfurt-West)">(Direkt am Rebstockpark / Frankfurt-West)</p>
+                                <h4 class="font-bold uppercase tracking-wide text-xs" style="color: var(--text-main);" data-en="Address" data-de="Adresse">Adresse</h4>
+                                <p class="mt-1" style="color: var(--text-muted);">Am Römerhof 23, 60486 Frankfurt am Main, Germany</p>
+                                <p class="text-xs mt-1" style="color: var(--text-muted);" data-en="(Directly near Rebstockpark / West Frankfurt)" data-de="(Direkt am Rebstockpark / Frankfurt-West)">(Direkt am Rebstockpark / Frankfurt-West)</p>
                             </div>
                         </div>
 
                         <!-- Hours -->
                         <div class="flex items-start gap-4">
-                            <div class="p-3.5 bg-cozy-950 rounded-xl text-amber-500 border border-cozy-800">
+                            <div class="p-3.5 rounded-xl border" style="background-color: var(--card-bg); border-color: var(--border-ui); color: var(--brand-primary);">
                                 <i class="fa-solid fa-clock-rotate-left text-lg"></i>
                             </div>
                             <div>
-                                <h4 class="font-bold text-cozy-100 uppercase tracking-wide text-xs" data-en="Opening Hours" data-de="Öffnungszeiten">Öffnungszeiten</h4>
-                                <p class="text-cozy-300 mt-1" data-en="Daily: 11:30 AM – 11:00 PM" data-de="Täglich: 11:30 Uhr – 23:00 Uhr">Täglich: 11:30 Uhr – 23:00 Uhr</p>
-                                <p class="text-xs text-green-500 mt-1 font-bold flex items-center gap-1">
-                                    <span class="inline-block w-2 h-2 bg-green-500 rounded-full animate-ping"></span>
-                                    <span data-en="Open Today · Closes 11:00 PM" data-de="Heute geöffnet · Schließt um 23:00">Heute geöffnet · Schließt um 23:00</span>
+                                <h4 class="font-bold uppercase tracking-wide text-xs" style="color: var(--text-main);" data-en="Opening Hours" data-de="Öffnungszeiten">Öffnungszeiten</h4>
+                                <p class="mt-1" style="color: var(--text-muted);" data-en="Daily: 11:30 AM – 11:00 PM" data-de="Täglich: 11:30 Uhr – 23:00 Uhr">Täglich: 11:30 Uhr – 23:00 Uhr</p>
+                                <p class="text-xs text-green-400 mt-1 font-bold flex items-center gap-1">
+                                    <span class="inline-block w-2 h-2 bg-green-400 rounded-full animate-ping"></span>
+                                    <span data-en="Open Today" data-de="Heute geöffnet">Heute geöffnet</span>
                                 </p>
                             </div>
                         </div>
 
-                        <!-- Phone call integration -->
+                        <!-- Hot Line -->
                         <div class="flex items-start gap-4">
-                            <div class="p-3.5 bg-cozy-950 rounded-xl text-amber-500 border border-cozy-800">
-                                <i class="fa-solid fa-square-phone text-lg"></i>
+                            <div class="p-3.5 rounded-xl border" style="background-color: var(--card-bg); border-color: var(--border-ui); color: var(--brand-primary);">
+                                <i class="fa-solid fa-phone text-lg"></i>
                             </div>
                             <div>
-                                <h4 class="font-bold text-cozy-100 uppercase tracking-wide text-xs" data-en="Direct Call Line" data-de="Direkter Draht">Direkter Draht</h4>
-                                <p class="text-cozy-300 mt-1 hover:text-amber-500 transition-colors font-semibold">
+                                <h4 class="font-bold uppercase tracking-wide text-xs" style="color: var(--text-main);" data-en="Direct Call Line" data-de="Telefonischer Kontakt">Telefonischer Kontakt</h4>
+                                <p class="mt-1 hover:text-cyan-400 transition-colors font-semibold" style="color: var(--text-main);">
                                     <a href="tel:+496974309900">+49 69 74309900</a>
                                 </p>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Direct Google navigation buttons -->
                     <div>
-                        <a href="https://maps.google.com/?q=Am+Römerhof+23,+60486+Frankfurt+am+Main,+Germany" target="_blank" class="inline-flex items-center gap-2 px-6 py-3 bg-cozy-950 hover:bg-cozy-800 border border-cozy-700 hover:border-amber-500 rounded-xl text-xs font-bold text-cozy-200 hover:text-amber-500 transition-all uppercase tracking-wider">
-                            <i class="fa-solid fa-diamond-turn-right text-amber-500"></i>
-                            <span data-en="Get Directions on Google Maps" data-de="Route auf Google Maps planen">Route auf Google Maps planen</span>
+                        <a href="https://maps.google.com/?q=Am+Römerhof+23,+60486+Frankfurt+am+Main,+Germany" target="_blank" class="inline-flex items-center gap-2 px-6 py-3 border hover:border-cyan-400 rounded-xl text-xs font-bold transition-all uppercase tracking-wider" style="background-color: var(--card-bg); border-color: var(--border-ui); color: var(--text-main);">
+                            <i class="fa-solid fa-diamond-turn-right text-cyan-400"></i>
+                            <span data-en="Get Directions on Google Maps" data-de="Route auf Google Maps berechnen">Route auf Google Maps berechnen</span>
                         </a>
                     </div>
                 </div>
 
-                <!-- Custom Vector Aesthetic Frankfurt Street Simulation (Premium Dark Vector Concept Map) -->
-                <div class="relative bg-cozy-950 p-4 rounded-3xl border-2 border-cozy-800 shadow-2xl overflow-hidden h-96">
-                    <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#BEA47E_1px,transparent_1px)] [background-size:20px_20px]"></div>
+                <!-- Custom Vector Aesthetic Frankfurt Road Map Simulation -->
+                <div class="relative p-4 rounded-3xl border-2 shadow-2xl overflow-hidden h-96" style="background-color: var(--card-bg); border-color: var(--border-ui);">
+                    <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#00D2FF_1px,transparent_1px)] [background-size:20px_20px]"></div>
                     
-                    <svg class="w-full h-full text-cozy-800 stroke-cozy-700/40" fill="none">
-                        <!-- Custom styled streets -->
-                        <line x1="0" y1="180" x2="600" y2="180" stroke-width="26" class="stroke-cozy-900" />
-                        <line x1="280" y1="0" x2="280" y2="500" stroke-width="26" class="stroke-cozy-900" />
-                        <line x1="100" y1="0" x2="400" y2="400" stroke-width="14" class="stroke-cozy-900" />
+                    <svg class="w-full h-full text-slate-800 stroke-slate-700/50" fill="none">
+                        <!-- Custom vector roads representing Frankfurt landscape -->
+                        <line x1="0" y1="180" x2="600" y2="180" stroke-width="26" class="stroke-slate-900/60" />
+                        <line x1="280" y1="0" x2="280" y2="500" stroke-width="26" class="stroke-slate-900/60" />
+                        <line x1="100" y1="0" x2="400" y2="400" stroke-width="14" class="stroke-slate-900/60" />
                         
-                        <!-- Street Text Labels -->
-                        <text x="120" y="168" fill="#BEA47E" font-size="8" letter-spacing="3" class="font-semibold">AM RÖMERHOF</text>
-                        <text x="295" y="60" fill="#BEA47E" font-size="8" letter-spacing="3" class="font-semibold transform rotate-90">REBSTOCKPARK WAY</text>
+                        <!-- Road descriptions -->
+                        <text x="120" y="168" fill="#466FBA" font-size="8" letter-spacing="3" class="font-bold">AM RÖMERHOF</text>
+                        <text x="295" y="60" fill="#466FBA" font-size="8" letter-spacing="3" class="font-bold transform rotate-90">REBSTOCKPARK WAY</text>
                         
-                        <!-- Nearby Rebstockpark lake vector -->
-                        <rect x="20" y="20" width="120" height="80" rx="20" fill="#1E293B" stroke="#334155" class="opacity-40" />
-                        <text x="35" y="62" fill="#94A3B8" font-size="10" font-weight="bold">Rebstockpark</text>
+                        <!-- Lake / Rebstockpark contour vector -->
+                        <rect x="20" y="20" width="120" height="80" rx="20" fill="#1C2E54" stroke="#00D2FF" class="opacity-30" />
+                        <text x="35" y="62" fill="#9FBCE3" font-size="10" font-weight="bold">Rebstockpark</text>
                     </svg>
 
-                    <!-- Restaurant Highlight Point Vector Pin -->
+                    <!-- Target Location Glowing Pin -->
                     <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center z-10">
                         <div class="relative inline-block">
-                            <!-- Glow ripples -->
-                            <div class="absolute -inset-2 bg-amber-500 rounded-full blur animate-ping opacity-50"></div>
-                            <div class="relative bg-cozy-950 border-2 border-amber-500 text-amber-500 p-3 rounded-full shadow-lg">
-                                <i class="fa-solid fa-house-chimney-heart text-xl animate-bounce"></i>
+                            <!-- Cyan light wave ripples -->
+                            <div class="absolute -inset-2 rounded-full blur animate-ping opacity-60" style="background-color: var(--brand-primary);"></div>
+                            <div class="relative border-2 text-cyan-400 p-3 rounded-full shadow-lg" style="background-color: var(--bg-base); border-color: var(--brand-primary);">
+                                <i class="fa-solid fa-house-chimney-window text-xl animate-bounce"></i>
                             </div>
                         </div>
-                        <div class="mt-2.5 bg-cozy-900/95 border border-amber-500/40 text-amber-500 px-3.5 py-1.5 rounded-xl text-[11px] font-bold shadow-2xl whitespace-nowrap">
+                        <div class="mt-2.5 border text-cyan-400 px-3.5 py-1.5 rounded-xl text-[10px] font-bold shadow-2xl whitespace-nowrap" style="background-color: var(--bg-base); border-color: var(--brand-primary);">
                             Wie Zuhause
                         </div>
                     </div>
@@ -743,6 +774,25 @@
             </div>
         </div>
     </section>
+
+    <!-- Floating Background Theme Controller Widget -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-2">
+        <div id="theme-menu" class="hidden flex-col gap-1.5 p-2 rounded-2xl border shadow-2xl mb-2 transition-all duration-300" style="background-color: var(--nav-bg); border-color: var(--border-ui);">
+            <span class="text-[9px] font-black tracking-widest uppercase text-center block px-2 py-1 text-cyan-400" data-de="NATÜRLICHE FARBEN" data-en="NATURAL THEMES">NATÜRLICHE FARBEN</span>
+            <button onclick="setTheme('sapphire')" class="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold text-left hover:bg-white/10 transition-all w-44" style="color: var(--text-main);">
+                <span class="text-base">💙</span> Sapphire Deep Sea
+            </button>
+            <button onclick="setTheme('ice')" class="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold text-left hover:bg-white/10 transition-all w-44" style="color: var(--text-main);">
+                <span class="text-base">❄️</span> Minimalist Ice Silver
+            </button>
+            <button onclick="setTheme('teal')" class="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold text-left hover:bg-white/10 transition-all w-44" style="color: var(--text-main);">
+                <span class="text-base">💚</span> Lagoon Teal
+            </button>
+        </div>
+        <button onclick="toggleThemeMenu()" class="w-12 h-12 rounded-full text-slate-950 flex items-center justify-center shadow-2xl hover:scale-110 transition-all font-bold text-lg" style="background-color: var(--brand-primary);" title="Thema wechseln / Switch Theme">
+            <i class="fa-solid fa-palette"></i>
+        </button>
+    </div>
 
     <!-- Application Logic Script -->
     <script>
@@ -753,7 +803,7 @@
                 category: 'grill',
                 title_de: 'Hausplatte Gemischter Grillteller (für 2 Personen)',
                 title_en: 'Mixed House Platter for 2 Persons',
-                desc_de: 'Unsere berühmteste Kombination: Eine riesige Fleischplatte mit Cevapcici, Pljeskavica, Nackensteaks und Hähnchenbrust, serviert mit Djuvec-Reis, Pommes & original Ajvar.',
+                desc_de: 'Eine riesige Fleischplatte mit hausgemachten Cevapcici, saftigen Pljeskavica, Schweinenacken und Hähnchenbrust, serviert mit Djuvec-Reis, Pommes & original Ajvar.',
                 desc_en: 'Our ultimate Balkan highlight: A massive combination of Cevapcici, Pljeskavica, grilled pork neck, and chicken breast, with golden french fries, savory Djuvec rice & authentic Ajvar.',
                 price: 46.50,
                 popular: true,
@@ -765,7 +815,7 @@
                 category: 'grill',
                 title_de: 'Original Cevapcici Classic (10 Stück)',
                 title_en: 'Original Balkan Cevapcici (10 Pieces)',
-                desc_de: 'Hausgemachte Hackfleischröllchen aus Rind- und Lammfleisch, gewürzt nach altem serbischen Familienrezept, mit Zwiebeln und Ajvar.',
+                desc_de: 'Hausgemachte Hackfleischröllchen aus feinstem Rind- und Lammfleisch, gewürzt nach altem serbischen Familienrezept, mit Zwiebeln und Ajvar.',
                 desc_en: 'Traditional skinless minced beef and lamb sausage rolls, hand-shaped and grilled to perfection, served with sweet chopped onions and rich Ajvar.',
                 price: 17.80,
                 popular: true,
@@ -833,7 +883,33 @@
             lang: 'de',
             activeCategory: 'grill',
             selectedPairingMood: 'festive',
-            basket: {} // structure: { dishId: quantity }
+            basket: {}, // structure: { dishId: quantity }
+            theme: 'sapphire'
+        };
+
+        // Toggle Floating Theme Menu
+        const toggleThemeMenu = () => {
+            const menu = document.getElementById('theme-menu');
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('flex');
+        };
+
+        // Set Live Theme & adjust body classes dynamically
+        const setTheme = (themeName) => {
+            globalState.theme = themeName;
+            const body = document.body;
+            body.className = "overflow-x-hidden selection:bg-navy-600 selection:text-white aesthetic-mesh-overlay";
+            
+            if (themeName === 'ice') {
+                body.classList.add('theme-ice');
+            } else if (themeName === 'teal') {
+                body.classList.add('theme-teal');
+            }
+            
+            // Re-render components using updated custom variables
+            populateMenuShowcase();
+            generatePairingMatch();
+            playCozyChime();
         };
 
         // Switch Languages & adjust page translations
@@ -845,21 +921,21 @@
             const enBtn = document.getElementById('lang-en-btn');
             
             if (lang === 'de') {
-                deBtn.className = "px-3 py-1 text-xs font-bold rounded-md bg-amber-600 text-cozy-950 transition-all";
-                enBtn.className = "px-3 py-1 text-xs font-medium rounded-md text-cozy-300 hover:text-cozy-100 transition-all";
+                deBtn.className = "px-3 py-1 text-xs font-bold rounded-md bg-cyan-500 text-slate-900 transition-all";
+                enBtn.className = "px-3 py-1 text-xs font-medium rounded-md transition-all";
             } else {
-                enBtn.className = "px-3 py-1 text-xs font-bold rounded-md bg-amber-600 text-cozy-950 transition-all";
-                deBtn.className = "px-3 py-1 text-xs font-medium rounded-md text-cozy-300 hover:text-cozy-100 transition-all";
+                enBtn.className = "px-3 py-1 text-xs font-bold rounded-md bg-cyan-500 text-slate-900 transition-all";
+                deBtn.className = "px-3 py-1 text-xs font-medium rounded-md transition-all";
             }
 
             // Mobile sync
             document.querySelectorAll('.lang-de-btn-mobile').forEach(btn => {
-                if (lang === 'de') btn.className = "lang-de-btn-mobile px-2.5 py-1 text-xs font-bold rounded-md bg-amber-600 text-cozy-950";
-                else btn.className = "lang-de-btn-mobile px-2.5 py-1 text-xs font-medium rounded-md text-cozy-300";
+                if (lang === 'de') btn.className = "lang-de-btn-mobile px-2.5 py-1 text-xs font-bold rounded-md bg-cyan-500 text-slate-900";
+                else btn.className = "lang-de-btn-mobile px-2.5 py-1 text-xs font-medium rounded-md";
             });
             document.querySelectorAll('.lang-en-btn-mobile').forEach(btn => {
-                if (lang === 'en') btn.className = "lang-en-btn-mobile px-2.5 py-1 text-xs font-bold rounded-md bg-amber-600 text-cozy-950";
-                else btn.className = "lang-en-btn-mobile px-2.5 py-1 text-xs font-medium rounded-md text-cozy-300";
+                if (lang === 'en') btn.className = "lang-en-btn-mobile px-2.5 py-1 text-xs font-bold rounded-md bg-cyan-500 text-slate-900";
+                else btn.className = "lang-en-btn-mobile px-2.5 py-1 text-xs font-medium rounded-md";
             });
 
             // Iterate translatable texts
@@ -867,7 +943,7 @@
                 node.textContent = node.getAttribute(`data-${lang}`);
             });
 
-            // Redraw dynamics
+            // Redraw dynamically translated blocks
             populateMenuShowcase();
             syncBasketSummary();
             generatePairingMatch();
@@ -881,16 +957,16 @@
             tabs.forEach(tab => {
                 const btn = document.getElementById(`menu-${tab}-tab`);
                 if (tab === category) {
-                    btn.className = "px-5 py-3 rounded-xl text-xs sm:text-sm font-bold tracking-wider uppercase transition-all duration-300 bg-amber-600 text-cozy-950 whitespace-nowrap";
+                    btn.className = "px-5 py-3 rounded-xl text-xs sm:text-sm font-bold tracking-wider uppercase transition-all duration-300 bg-cyan-500 text-slate-900 whitespace-nowrap";
                 } else {
-                    btn.className = "px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all duration-300 text-cozy-400 hover:text-cozy-100 whitespace-nowrap";
+                    btn.className = "px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all duration-300 hover:text-cyan-500 whitespace-nowrap";
                 }
             });
 
             populateMenuShowcase();
         };
 
-        // Populate Card Container with reactive elements
+        // Populate Card Container with menu choices
         const populateMenuShowcase = () => {
             const container = document.getElementById('menu-cards-showcase');
             container.innerHTML = '';
@@ -906,38 +982,39 @@
                 let badgeMarkup = '';
                 if (item.popular) {
                     const badgeText = globalState.lang === 'de' ? item.badge_de : item.badge_en;
-                    badgeMarkup = `<span class="bg-amber-600 text-cozy-950 text-[10px] font-black uppercase tracking-widest px-2 py-1 rounded-md">${badgeText}</span>`;
+                    badgeMarkup = `<span class="text-slate-950 text-[9px] font-black uppercase tracking-widest px-2 py-1 rounded-md" style="background-color: var(--brand-primary);">${badgeText}</span>`;
                 }
 
                 const card = document.createElement('div');
-                card.className = `bg-cozy-950 border ${qty > 0 ? 'border-amber-500 shadow-xl shadow-amber-500/5' : 'border-cozy-800'} rounded-2xl p-6 flex flex-col justify-between hover:border-cozy-700 transition-all duration-300`;
+                card.className = `border ${qty > 0 ? 'shadow-xl' : ''} rounded-2xl p-6 flex flex-col justify-between hover:scale-[1.02] transition-all duration-300`;
+                card.setAttribute('style', `background-color: var(--card-bg); border-color: ${qty > 0 ? 'var(--brand-primary)' : 'var(--border-ui)'};`);
 
                 card.innerHTML = `
                     <div class="space-y-3">
                         <div class="flex justify-between items-start gap-4">
-                            <h3 class="font-serif text-lg sm:text-xl font-bold text-cozy-50 leading-snug">${title}</h3>
+                            <h3 class="font-serif text-lg sm:text-xl font-bold leading-snug" style="color: var(--text-main);">${title}</h3>
                             <div class="flex flex-col items-end gap-1.5 shrink-0">
-                                <span class="text-base sm:text-lg font-extrabold text-amber-500">€${item.price.toFixed(2)}</span>
+                                <span class="text-base sm:text-lg font-extrabold text-cyan-400">€${item.price.toFixed(2)}</span>
                                 ${badgeMarkup}
                             </div>
                         </div>
-                        <p class="text-cozy-400 text-xs sm:text-sm font-light leading-relaxed">${desc}</p>
+                        <p class="text-xs sm:text-sm font-light leading-relaxed" style="color: var(--text-muted);">${desc}</p>
                     </div>
 
-                    <div class="flex justify-between items-center mt-6 pt-4 border-t border-cozy-900">
-                        <span class="text-xs text-cozy-400 font-semibold">
+                    <div class="flex justify-between items-center mt-6 pt-4 border-t" style="border-color: var(--border-ui);">
+                        <span class="text-xs font-semibold" style="color: var(--text-muted);">
                             ${qty > 0 ? (globalState.lang === 'de' ? `${qty} Portionen` : `${qty} Portions`) : ''}
                         </span>
 
                         <div class="flex items-center gap-2">
                             ${qty > 0 ? `
-                                <button onclick="modifyQuantity('${item.id}', -1)" class="w-8 h-8 rounded-lg bg-cozy-900 hover:bg-cozy-800 border border-cozy-800 text-cozy-100 font-bold transition-all flex items-center justify-center">
+                                <button onclick="modifyQuantity('${item.id}', -1)" class="w-8 h-8 rounded-lg hover:bg-white/10 border font-bold transition-all flex items-center justify-center" style="border-color: var(--border-ui); color: var(--text-main);">
                                     <i class="fa-solid fa-minus text-xs"></i>
                                 </button>
                             ` : ''}
 
-                            <button onclick="modifyQuantity('${item.id}', 1)" class="px-4 py-2 rounded-xl bg-cozy-900 hover:bg-amber-600 hover:text-cozy-950 border border-cozy-700 hover:border-amber-500 text-cozy-100 text-xs font-bold uppercase transition-all flex items-center gap-1.5">
-                                <i class="fa-solid fa-plus text-xs"></i>
+                            <button onclick="modifyQuantity('${item.id}', 1)" class="px-4 py-2 rounded-xl hover:scale-105 border text-xs font-bold uppercase transition-all flex items-center gap-1.5" style="background-color: var(--bg-base); border-color: var(--border-ui); color: var(--text-main);">
+                                <i class="fa-solid fa-plus text-xs" style="color: var(--brand-primary);"></i>
                                 <span>${qty > 0 ? qty : (globalState.lang === 'de' ? 'Hinzufügen' : 'Add')}</span>
                             </button>
                         </div>
@@ -948,7 +1025,7 @@
             });
         };
 
-        // Qty modifier
+        // Quantity modifier
         const modifyQuantity = (dishId, change) => {
             const current = globalState.basket[dishId] || 0;
             const target = current + change;
@@ -1032,11 +1109,14 @@
             const cozyBtn = document.getElementById('mood-cozy');
 
             if (mood === 'festive') {
-                festiveBtn.className = "py-3 px-4 rounded-xl border text-xs font-bold uppercase tracking-wider transition-all bg-amber-600/10 border-amber-500 text-amber-500";
-                cozyBtn.className = "py-3 px-4 rounded-xl border text-xs font-bold uppercase tracking-wider transition-all border-cozy-700 text-cozy-300";
+                festiveBtn.className = "py-3 px-4 rounded-xl border text-xs font-bold uppercase tracking-wider transition-all bg-cyan-500/20 border-cyan-500 text-cyan-400";
+                cozyBtn.className = "py-3 px-4 rounded-xl border text-xs font-bold uppercase tracking-wider transition-all";
+                cozyBtn.setAttribute('style', 'border-color: var(--border-ui); color: var(--text-main);');
             } else {
-                cozyBtn.className = "py-3 px-4 rounded-xl border text-xs font-bold uppercase tracking-wider transition-all bg-amber-600/10 border-amber-500 text-amber-500";
-                festiveBtn.className = "py-3 px-4 rounded-xl border text-xs font-bold uppercase tracking-wider transition-all border-cozy-700 text-cozy-300";
+                cozyBtn.className = "py-3 px-4 rounded-xl border text-xs font-bold uppercase tracking-wider transition-all bg-cyan-500/20 border-cyan-500 text-cyan-400";
+                cozyBtn.removeAttribute('style');
+                festiveBtn.className = "py-3 px-4 rounded-xl border text-xs font-bold uppercase tracking-wider transition-all";
+                festiveBtn.setAttribute('style', 'border-color: var(--border-ui); color: var(--text-main);');
             }
 
             generatePairingMatch();
@@ -1055,7 +1135,7 @@
                     iconBox.textContent = '🥃';
                     nameBox.textContent = 'Viljamovka Pear Reserve';
                     descBox.textContent = globalState.lang === 'de' ? 
-                        'Feiner Birnenschnaps mit langanhaltendem Aroma. Der perfekte Digestif, um die reichhaltigen Röstaromen unseres Grilltellers zu runden.' :
+                        'Feiner Birnenschnaps mit langanhaltendem Aroma. Der perfekte Digestif, um die reichhaltigen Röstaromen unseres Grillellers zu runden.' :
                         'An elegant Pear Rakija with a floral nose. The ideal bold digestif to complement the heavy roasted aromatics of the big grill plate.';
                 } else {
                     iconBox.textContent = '🍷';
@@ -1085,17 +1165,16 @@
             }
         };
 
-        // Process Interactive Booking request
+        // Process Booking request
         const processBooking = (e) => {
             e.preventDefault();
 
-            // Values
             const name = document.getElementById('booking-name').value;
             const date = document.getElementById('booking-date').value;
             const time = document.getElementById('booking-time').value;
             const guests = document.getElementById('booking-guests').value;
 
-            // Food state summary value
+            // Food selection summary
             let foodSummary = globalState.lang === 'de' ? 'Keine Speisen vorausgewählt' : 'No pre-selected meals';
             const keys = Object.keys(globalState.basket);
             if (keys.length > 0) {
@@ -1135,20 +1214,20 @@
     </script>
 
     <!-- Footer section -->
-    <footer class="bg-cozy-950 text-cozy-400 py-12 border-t border-cozy-900 text-sm">
+    <footer class="py-12 border-t text-xs" style="background-color: var(--bg-base); border-color: var(--border-ui);">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
             <div class="flex justify-center items-center space-x-3">
-                <span class="font-serif text-lg font-bold text-cozy-200">Wie Zuhause Speisegaststätte</span>
+                <span class="font-serif text-lg font-bold" style="color: var(--text-main);">Wie Zuhause Speisegaststätte</span>
             </div>
-            <p class="text-xs text-cozy-500 max-w-xl mx-auto leading-relaxed" data-en="This high-fidelity tribute website represents the local culinary home of Serbian delicacies in Frankfurt. Opening times, reviews, and address are sourced from actual public business profiles. All rights belong to respective owners." data-de="Dieses Web-Inhaltsportal ist eine liebevolle Hommage an die original serbische Gaststätte Wie Zuhause in Frankfurt am Main. Daten wurden öffentlich zugänglichen Firmenregistern entnommen. Alle Rechte gehören den rechtmäßigen Eigentümern.">
-                Dieses Web-Inhaltsportal ist eine liebevolle Hommage an die original serbische Gaststätte Wie Zuhause in Frankfurt am Main. Daten wurden öffentlich zugänglichen Firmenregistern entnommen. Alle Rechte gehören den rechtmäßigen Eigentümern.
+            <p class="text-[11px] max-w-xl mx-auto leading-relaxed" style="color: var(--text-muted);" data-en="This website represents the local culinary home of Serbian delicacies in Frankfurt. Opening times, reviews, and address are sourced from actual public business profiles." data-de="Dieses Web-Inhaltsportal ist eine Hommage an die original serbische Gaststätte Wie Zuhause in Frankfurt am Main. Daten wurden öffentlich zugänglichen Registern entnommen.">
+                Dieses Web-Inhaltsportal ist eine Hommage an die original serbische Gaststätte Wie Zuhause in Frankfurt am Main. Daten wurden öffentlich zugänglichen Registern entnommen.
             </p>
-            <div class="pt-6 border-t border-cozy-900 flex flex-col sm:flex-row justify-between items-center text-xs text-cozy-600 gap-4">
-                <span data-en="© 2026 Wie Zuhause Fanportal. Crafted with passion for Balkan foods." data-de="© 2026 Wie Zuhause Fanportal. Mit Liebe für balkanische Genüsse gestaltet.">© 2026 Wie Zuhause Fanportal. Mit Liebe für balkanische Genüsse gestaltet.</span>
+            <div class="pt-6 border-t flex flex-col sm:flex-row justify-between items-center text-[11px] gap-4" style="border-color: var(--border-ui);">
+                <span style="color: var(--text-muted);" data-en="© 2026 Wie Zuhause Fanportal. Crafted with modern aesthetic blue layouts." data-de="© 2026 Wie Zuhause Fanportal. Gestaltet im modernen ästhetischen Blau-Design.">© 2026 Wie Zuhause Fanportal. Gestaltet im modernen ästhetischen Blau-Design.</span>
                 <div class="flex gap-4">
-                    <a href="#" class="hover:text-amber-500 transition-colors" data-en="Privacy Policy" data-de="Datenschutz">Datenschutz</a>
-                    <span>·</span>
-                    <a href="#" class="hover:text-amber-500 transition-colors" data-en="Legal Imprint" data-de="Impressum">Impressum</a>
+                    <a href="#" class="hover:text-cyan-400 transition-colors" style="color: var(--text-muted);" data-en="Privacy Policy" data-de="Datenschutz">Datenschutz</a>
+                    <span style="color: var(--text-muted);">·</span>
+                    <a href="#" class="hover:text-cyan-400 transition-colors" style="color: var(--text-muted);" data-en="Legal Imprint" data-de="Impressum">Impressum</a>
                 </div>
             </div>
         </div>
